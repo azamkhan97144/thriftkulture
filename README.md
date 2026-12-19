@@ -101,19 +101,6 @@ After you press **Save**, the change goes live within about **1 minute** (Netlif
 
 ---
 
-## 5b. Customer reviews
-
-**Admin → Customer reviews → New Review**
-
-- Add **only real reviews** that customers actually sent you, in their own words. Ask before showing their name; first name and last initial (e.g. "Ahmed R.") is common.
-- Fields: name, city, stars (1–5), review text, which shoes they bought, date, and an optional **photo or WhatsApp screenshot**. Screenshots keep their full shape (they are not cropped). **Cover or crop out their phone number first.**
-- **Bought from us** shows a "✓ Verified buyer" tag. **Show on home page** puts the review in the home page's top 3; otherwise the newest are shown. **Hide** takes it off the site without deleting it.
-- Customers can send reviews easily: the **Reviews** page, the home page and the floating **★ Reviews** button (next to the WhatsApp button) lead to a **"Send your review on WhatsApp"** button that opens WhatsApp with a short ready-made form (name, city, shoes, stars, review, optional photo).
-- Tip: a day or two after each delivery, send the customer the link to `/reviews.html` and ask how their pair arrived.
-- Until the first review is added, the Reviews page shows a friendly "our first reviews are on their way" message, and the home page shows just the "Send your review" box.
-
----
-
 ## 6. Backups
 
 - **Every save is a version in GitHub.** On github.com, open a file and click **History** to see or restore any past version, including deleted products.
@@ -151,6 +138,6 @@ and open http://localhost:3000. Pages must be opened through a local server, not
 - [x] Your logo is in place: `assets/img/logo.webp` (full crest: hero, about), `logo-mark.webp` / `logo-mark-sm.webp` (round version: header, footer), `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` and the share image `og-image.jpg`. To change it later, replace these files with the same names and sizes.
 - [ ] Delivery (currently free all over Pakistan), delivery time, exchange days
 - [ ] Email, Instagram and Facebook links (TikTok is already set to @thriftkulture.pk)
-- [ ] Your brand story (`about.html`). Add real customer reviews in the admin as they come in (see 5b)
+- [ ] Your brand story (`about.html`).
 - [ ] Policy wording in `delivery.html`, `returns.html`, `privacy.html`
 - [ ] `admin/config.yml` → `repo:` (your GitHub username)
