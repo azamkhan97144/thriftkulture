@@ -46,7 +46,8 @@ function applySEO() {
 
 /* ---------- Render ---------- */
 function render() {
-  const shopUrl = sessionStorage.getItem('tk_shop_url') || '/shop.html';
+  let shopUrl = '/shop.html';
+  try { shopUrl = sessionStorage.getItem('tk_shop_url') || shopUrl; } catch (e) { /* storage blocked */ }
   $('#crumbs').innerHTML = `<ol>
     <li><a href="/">Home</a></li><li><a href="${esc(shopUrl)}">Shop</a></li>
     <li><a href="/shop.html?type=${encodeURIComponent(p.type)}">${esc(p.type)}</a></li>
@@ -449,7 +450,7 @@ function onSubmit(e) {
   ].filter(l => l !== false && l !== null && l !== undefined);
   const url = waLink(settings, lines.join('\n'));
 
-  sessionStorage.setItem('tk_last_order', JSON.stringify({ orderId, url, product: p.id, at: Date.now() }));
+  try { sessionStorage.setItem('tk_last_order', JSON.stringify({ orderId, url, product: p.id, at: Date.now() })); } catch (e) { /* storage blocked */ }
   track('purchase', { transaction_id: orderId, value: t.total, currency: 'PKR', items: [{ item_id: p.sku, item_name: p.name, price: p.price, quantity: st.qty, item_variant: `${colour} / UK ${st.size}` }] });
 
   showSuccess(orderId, url);

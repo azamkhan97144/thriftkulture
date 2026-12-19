@@ -33,8 +33,10 @@ function writeURL() {
   if (state.sort !== 'featured') u.set('sort', state.sort);
   if (state.q) u.set('q', state.q);
   const url = location.pathname + (u.toString() ? '?' + u.toString().replace(/%2C/g, ',') : '');
-  history.replaceState(null, '', url);
-  sessionStorage.setItem('tk_shop_url', url); // used by product breadcrumbs
+  try {
+    history.replaceState(null, '', url);
+    sessionStorage.setItem('tk_shop_url', url); // used by product breadcrumbs
+  } catch (e) { /* storage or history blocked (e.g. private mode): filters still work */ }
 }
 
 /* ---------- Filtering ---------- */

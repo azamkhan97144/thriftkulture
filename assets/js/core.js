@@ -456,7 +456,7 @@ function buildSearch() {
 function runIntro() {
   const root = document.documentElement;
   if (!root.classList.contains('tk-intro')) return;
-  sessionStorage.setItem('tk_intro_seen', '1');
+  try { sessionStorage.setItem('tk_intro_seen', '1'); } catch (e) { /* storage blocked */ }
 
   const el = document.createElement('div');
   el.className = 'intro' + (reduceMotion ? ' intro--simple' : '');
