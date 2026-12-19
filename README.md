@@ -25,11 +25,8 @@ A fast, mobile-first shoe store. Customers browse, filter by UK size, and order 
 
 The site lives in a **GitHub repository** and is hosted by **Netlify**. Every time you save in the admin, Netlify rebuilds and the change is live within about a minute.
 
-1. **Create a free GitHub account** at github.com and a new repository called `thriftkulture`. Upload all of these files to it (on github.com: *Add file → Upload files*, drag the whole folder in).
-2. Open `admin/config.yml` and change this line to your username:
-   ```yaml
-   repo: YOUR-GITHUB-USERNAME/thriftkulture
-   ```
+1. The code is already in your private GitHub repository: **https://github.com/azamkhan97144/thriftkulture**.
+2. `admin/config.yml` is already set to `repo: azamkhan97144/thriftkulture`.
 3. **Create a free Netlify account** at netlify.com and choose *Add new site → Import an existing project → GitHub* → pick `thriftkulture`. Netlify reads `netlify.toml` automatically (build command `node tools/build-data.js`, publish directory `.`). Click **Deploy**.
 4. Your site is live at `something.netlify.app`.
 
@@ -140,4 +137,3 @@ and open http://localhost:3000. Pages must be opened through a local server, not
 - [ ] Email, Instagram and Facebook links (TikTok is already set to @thriftkulture.pk)
 - [ ] Your brand story (`about.html`).
 - [ ] Policy wording in `delivery.html`, `returns.html`, `privacy.html`
-- [ ] `admin/config.yml` → `repo:` (your GitHub username)

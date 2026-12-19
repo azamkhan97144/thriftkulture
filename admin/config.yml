@@ -5,7 +5,7 @@
 
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/thriftkulture   # ← change to your GitHub repository
+  repo: azamkhan97144/thriftkulture
   branch: main
   # Sign-in: "Sign in with GitHub" uses Netlify's free OAuth service (default).
   # "Sign in with token" also works on any host (paste a GitHub access token).
