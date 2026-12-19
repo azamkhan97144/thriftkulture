@@ -565,7 +565,7 @@ fieldset.f-group { margin: 0; min-width: 0; border: 0; border-bottom: 1px solid 
 @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } .order-opts { grid-template-columns: 1fr 1fr; } .order-opts .field:last-child { grid-column: 1 / -1; } }
 
 /* 12. CONTENT PAGES ------------------------------------------------------ */
-.prose { max-width: 780px; }
+.prose { max-width: 780px; } .prose [id] { scroll-margin-top: 96px; }
 .prose h2 { font-size: 1.5rem; margin-top: 1.6em; }
 .prose h3 { margin-top: 1.4em; }
 .prose p, .prose li { color: #3A4A43; }
