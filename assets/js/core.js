@@ -449,41 +449,57 @@ function buildSearch() {
 }
 
 /* ==========================================================================
-   INTRO ANIMATION: logo rises out of the dark, gold light sweep, curtain reveal.
+   INTRO ANIMATION: gold frame, THRIFTKULTURE rises letter by letter, counter, upward wipe.
    Plays once per browser session (sessionStorage). Doubles as loader:
-   it leaves when the page has loaded, never before 1.9s or after 3s.
+   it leaves when the page has loaded, never before 2.2s or after 3s.
    ========================================================================== */
 function runIntro() {
   const root = document.documentElement;
   if (!root.classList.contains('tk-intro')) return;
   try { sessionStorage.setItem('tk_intro_seen', '1'); } catch (e) { /* storage blocked */ }
 
+  // Wordmark split into letters so each one can rise on its own; KULTURE is gold
+  const letters = [...'THRIFTKULTURE'].map((c, i) =>
+    `<span class="ch${i > 5 ? ' ch--gold' : ''}" style="--i:${i}"><span>${c}</span></span>`).join('');
   const el = document.createElement('div');
   el.className = 'intro' + (reduceMotion ? ' intro--simple' : '');
   el.setAttribute('role', 'presentation');
   el.innerHTML = `
-    <div class="intro__panel intro__panel--top"></div>
-    <div class="intro__panel intro__panel--bottom"></div>
-    <div class="intro__stage">
-      <div class="intro__logo"><img src="/assets/img/logo.webp" alt="THRIFTKULTURE" width="800" height="800" fetchpriority="high"></div>
-      <div class="intro__tag">Your trust, our foundation</div>
+    <div class="intro__frame" aria-hidden="true">
+      <span class="intro__meta intro__meta--tl">Premium Footwear</span>
+      <span class="intro__meta intro__meta--tr">Pakistan</span>
+      <span class="intro__count">000</span>
     </div>
-    <div class="intro__bar" aria-hidden="true"></div>
-    <button class="intro__skip" type="button">Skip intro</button>`;
+    <div class="intro__stage">
+      <div class="intro__word" aria-label="THRIFTKULTURE">${letters}</div>
+      <span class="intro__rule" aria-hidden="true"></span>
+      <p class="intro__sub">Curated sneakers &amp; footwear</p>
+    </div>
+    <button class="intro__skip" type="button">Skip <span aria-hidden="true">→</span></button>`;
   document.body.appendChild(el);
   root.classList.remove('tk-intro'); // overlay now covers the page
 
   const start = performance.now();
-  const MIN = reduceMotion ? 700 : 1900, MAX = 3000;
-  let gone = false;
+  const MIN = reduceMotion ? 700 : 2200, MAX = 3000;
+  const count = $('.intro__count', el);
+  let gone = false, loaded = false;
+  // Counter follows the animation, and waits at 96 until the page has loaded
+  const tick = () => {
+    if (gone) return;
+    const p = Math.min((performance.now() - start) / MIN, loaded ? 1 : 0.96);
+    count.textContent = String(Math.round(p * 100)).padStart(3, '0');
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
   const leave = () => {
     if (gone) return; gone = true;
+    count.textContent = '100';
     el.classList.add('is-leaving');
-    setTimeout(() => el.remove(), reduceMotion ? 50 : 800);
+    setTimeout(() => el.remove(), reduceMotion ? 350 : 950);
   };
   $('.intro__skip', el).addEventListener('click', leave);
   addEventListener('keydown', e => { if (e.key === 'Escape') leave(); }, { once: true });
-  const whenLoaded = () => setTimeout(leave, Math.max(0, MIN - (performance.now() - start)));
+  const whenLoaded = () => { loaded = true; setTimeout(leave, Math.max(0, MIN - (performance.now() - start))); };
   if (document.readyState === 'complete') whenLoaded(); else addEventListener('load', whenLoaded, { once: true });
   setTimeout(leave, MAX);
 }
