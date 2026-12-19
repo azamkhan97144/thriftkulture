@@ -35,10 +35,12 @@
       "stock": null
     }
   ],
-  "badges": [],
-  "featured": false,
-  "bestSeller": false,
-  "salesCount": 0,
+  "badges": [
+    "Sale"
+  ],
+  "featured": true,
+  "bestSeller": true,
+  "salesCount": 30,
   "soldOut": false,
   "hidden": false,
   "description": "good",
