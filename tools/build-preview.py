@@ -12,7 +12,7 @@ s = json.load(open(os.path.join(OUT, 'data/settings.json')))
 s['announcement'] = 'Preview with sample products and placeholder photos · Free delivery on orders above Rs. 10,000'
 json.dump(s, open(os.path.join(OUT, 'data/settings.json'), 'w'), indent=2, ensure_ascii=False)
 
-ABS = re.compile(r'''(["'`(])/(?=assets/|data/|p/|[a-z0-9-]+\.html)''')
+ABS = re.compile(r'''(["'`(]|, )/(?=assets/|data/|p/|[a-z0-9-]+\.html)''')
 def rel(t):
     t = ABS.sub(r'\1', t)
     return t.replace('href="/"', 'href="index.html"').replace('from "assets/', 'from "./assets/')
