@@ -85,7 +85,7 @@ export function reviewCard(r) {
     <p>${esc(r.text)}</p>
     ${r.product ? `<p class="review__product">Bought: ${esc(r.product)}</p>` : ''}
     ${r.photo ? `<a class="review__photo" href="${esc(r.photo)}" target="_blank" rel="noopener"><img src="${esc(r.photo)}" alt="Photo shared by ${esc(r.name)}" loading="lazy" decoding="async"></a>` : ''}
-    <footer><span class="avatar" aria-hidden="true">${esc(initial)}</span><div>${esc(r.name)}${r.verified ? ' <span class="verified">✓ Verified buyer</span>' : ''}<small>${[r.city, date].filter(Boolean).map(esc).join(' · ')}</small></div></footer>
+    <footer><span class="avatar" aria-hidden="true">${esc(initial)}</span><div>${esc(r.name)}${r.sample ? ' <span class="sample-tag">Sample</span>' : r.verified ? ' <span class="verified">✓ Verified buyer</span>' : ''}<small>${[r.city, date].filter(Boolean).map(esc).join(' · ')}</small></div></footer>
   </article>`;
 }
 

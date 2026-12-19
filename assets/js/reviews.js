@@ -15,5 +15,5 @@ import { ready, getReviews, reviewCard, $ } from './core.js';
     <p>From ${reviews.length} customer review${reviews.length === 1 ? '' : 's'}</p></div>`;
   summary.hidden = false;
   summary.parentElement.classList.add('has-summary');
-  $('#reviews-list').innerHTML = reviews.map(reviewCard).join('');
+  $('#reviews-list').innerHTML = (reviews.some(r => r.sample) ? '<p class="sample-note">Preview only: these are sample reviews that show how this page will look. Your real customer reviews from the admin replace them on the live website.</p>' : '') + reviews.map(reviewCard).join('');
 })();
