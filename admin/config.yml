@@ -10,9 +10,9 @@ backend:
   # Sign-in: "Sign in with GitHub" uses Netlify's free OAuth service (default).
   # "Sign in with token" also works on any host (paste a GitHub access token).
   commit_messages:
-    create: 'Add product: {{slug}}'
+    create: 'Add {{collection}}: {{slug}}'
     update: 'Update {{collection}}: {{slug}}'
-    delete: 'Delete product: {{slug}}'
+    delete: 'Delete {{collection}}: {{slug}}'
     uploadMedia: 'Upload photo {{path}}'
     deleteMedia: 'Delete photo {{path}}'
 
@@ -183,6 +183,45 @@ collections:
           - { name: origin, label: Origin, widget: string, required: false }
       - { name: video, label: Product video (optional), widget: file, required: false, media_folder: /assets/products, hint: 'Short MP4, under 10 MB' }
 
+  # ------------------------------------------------------------------ REVIEWS
+  - name: reviews
+    label: Customer reviews
+    label_singular: Review
+    description: 'Add reviews that real customers sent you (e.g. on WhatsApp). Copy their words exactly, and ask before showing their name.'
+    folder: data/reviews
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: '{{year}}-{{month}}-{{day}}-{{name}}'
+    identifier_field: name
+    summary: '{{name}} · {{city}} · {{rating}}★{{hidden | ternary(" · HIDDEN", "")}}'
+    sortable_fields:
+      fields: [date, rating, name]
+      default: { field: date, direction: descending }
+    fields:
+      - { name: name, label: Customer name, widget: string, hint: 'As they are happy to be shown, e.g. "Ahmed R."' }
+      - { name: city, label: City, widget: string, required: false }
+      - { name: rating, label: Stars (1 to 5), widget: number, value_type: int, min: 1, max: 5, default: 5 }
+      - { name: text, label: Review, widget: text, hint: 'Their own words, copied from their message' }
+      - { name: product, label: Shoes they bought, widget: string, required: false }
+      - { name: date, label: Date received, widget: datetime, time_format: false, format: YYYY-MM-DD, default: '{{now}}' }
+      - name: photo
+        label: Photo or WhatsApp screenshot (optional)
+        widget: image
+        required: false
+        media_folder: /assets/reviews
+        public_folder: /assets/reviews
+        hint: 'Cover or crop out their phone number before uploading'
+        media_libraries:
+          default:
+            config:
+              transformations:
+                raster_image: { format: webp, quality: 76, width: 900, height: 1600, fit: scale-down }
+      - { name: verified, label: Bought from us (shows "Verified buyer"), widget: boolean, default: true }
+      - { name: featured, label: Show on home page, widget: boolean, default: false }
+      - { name: hidden, label: Hide from website (without deleting), widget: boolean, default: false }
+
   # ------------------------------------------------------------------ SETTINGS
   - name: settings
     label: Store settings
@@ -193,8 +232,8 @@ collections:
         format: json
         fields:
           - { name: announcement, label: Announcement bar text, widget: string, required: false, hint: 'Leave empty to hide the bar' }
-          - { name: deliveryCharge, label: Delivery charge (Rs.), widget: number, value_type: int, min: 0 }
-          - { name: freeDeliveryAbove, label: Free delivery above (Rs.), widget: number, value_type: int, min: 0, hint: 'Set 0 to turn free delivery off' }
+          - { name: deliveryCharge, label: Delivery charge (Rs.), widget: number, value_type: int, min: 0, hint: 'Set 0 for free delivery all over Pakistan' }
+          - { name: freeDeliveryAbove, label: Free delivery above (Rs.), widget: number, value_type: int, min: 0, hint: 'Only used when there is a delivery charge. Set 0 to turn this off' }
           - { name: deliveryTime, label: Delivery time, widget: string, hint: 'e.g. 3–5 working days' }
           - { name: exchangeDays, label: Exchange window (days), widget: number, value_type: int, min: 0 }
           - { name: tagline, label: Tagline, widget: string }

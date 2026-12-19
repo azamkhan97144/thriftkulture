@@ -2,7 +2,7 @@
    Product detail page + order flow (no cart: order is sent to WhatsApp)
    URL: /product.html?id=tk-001
    ========================================================================== */
-import { ready, getProducts, renderCards, $, $$, esc, formatPrice, SIZES, stockFor, badgesHTML, waLink, track, toast, openModal, sizeTableHTML, icon } from './core.js';
+import { ready, getProducts, deliveryText, renderCards, $, $$, esc, formatPrice, SIZES, stockFor, badgesHTML, waLink, track, toast, openModal, sizeTableHTML, icon } from './core.js';
 
 const id = document.body.dataset.productId || new URLSearchParams(location.search).get('id');
 const root = $('#pdp');
@@ -103,7 +103,7 @@ function render() {
     </div>
 
     <div class="perks">
-      <div>${icon.truck}<p><b>Delivery in ${esc(settings.deliveryTime)}</b><span>${formatPrice(settings.deliveryCharge)} nationwide · free above ${formatPrice(settings.freeDeliveryAbove)}</span></p></div>
+      <div>${icon.truck}<p><b>Delivery in ${esc(settings.deliveryTime)}</b><span>${esc(deliveryText(settings))}</span></p></div>
       <div>${icon.swap}<p><b>Easy ${esc(settings.exchangeDays)}-day size exchange</b><span>Wrong size? We'll swap it. <a class="link" href="/returns.html">Exchange policy</a></span></p></div>
       <div>${icon.shield}<p><b>Authenticity checked</b><span>Every pair is inspected and cleaned before dispatch.</span></p></div>
     </div>
@@ -387,7 +387,7 @@ function bindOrderForm() {
 
 function totals() {
   const sub = p.price * st.qty;
-  const free = settings.freeDeliveryAbove > 0 && sub >= settings.freeDeliveryAbove;
+  const free = !Number(settings.deliveryCharge) || (settings.freeDeliveryAbove > 0 && sub >= settings.freeDeliveryAbove);
   const delivery = free ? 0 : Number(settings.deliveryCharge || 0);
   return { sub, delivery, free, total: sub + delivery };
 }
@@ -398,7 +398,7 @@ function summary() {
   $('#o-summary').innerHTML = `
     <dt>${esc(p.name)} × ${st.qty}</dt><dd>${formatPrice(t.sub)}</dd>
     <dt>Delivery</dt><dd class="${t.free ? 'free' : ''}">${t.free ? 'FREE' : formatPrice(t.delivery)}</dd>
-    ${!t.free && left > 0 ? `<dt style="grid-column:1/-1;font-size:.82rem">Add ${formatPrice(left)} more for free delivery</dt>` : ''}
+    ${!t.free && settings.freeDeliveryAbove > 0 && left > 0 ? `<dt style="grid-column:1/-1;font-size:.82rem">Add ${formatPrice(left)} more for free delivery</dt>` : ''}
     <dt class="total">Total</dt><dd class="total">${formatPrice(t.total)}</dd>`;
 }
 

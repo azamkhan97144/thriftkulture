@@ -1,7 +1,7 @@
-/* Home page: fills New Arrivals, Best Sellers and the Instagram grid from products.json */
-import { ready, getProducts, renderCards, skeletonCards, $, esc, SIZES } from './core.js';
+/* Home page: fills New Arrivals, Best Sellers, reviews and the Instagram grid */
+import { ready, getProducts, getReviews, reviewCard, renderCards, skeletonCards, $, esc, SIZES } from './core.js';
 
-const newEl = $('#new-arrivals'), bestEl = $('#best-sellers'), instaEl = $('#insta-grid'), sizeEl = $('#home-sizes');
+const reviewsEl = $('#home-reviews'), newEl = $('#new-arrivals'), bestEl = $('#best-sellers'), instaEl = $('#insta-grid'), sizeEl = $('#home-sizes');
 
 newEl.innerHTML = skeletonCards(4);
 bestEl.innerHTML = skeletonCards(4);
@@ -26,4 +26,10 @@ sizeEl.innerHTML = SIZES.map(s => `<a href="/shop.html?size=${s}" aria-label="Sh
   instaEl.innerHTML = products.slice(0, 6).map(p =>
     `<a href="${esc(insta)}" target="_blank" rel="noopener" aria-label="View ${esc(p.name)} on our social page"><img src="${esc(p.colours[0].photos[2] || p.image)}" alt="" loading="lazy" width="400" height="400"></a>`
   ).join('');
+
+  // Customer reviews: ones ticked "Show on home page" first, then the newest
+  const reviews = await getReviews();
+  const top = [...reviews].sort((a, b) => (!!b.featured - !!a.featured) || String(b.date).localeCompare(String(a.date))).slice(0, 3);
+  if (top.length) reviewsEl.innerHTML = top.map(reviewCard).join('');
+  else reviewsEl.hidden = true;
 })();

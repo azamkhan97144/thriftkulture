@@ -94,10 +94,23 @@ After you press **Save**, the change goes live within about **1 minute** (Netlif
 **Admin → Store settings → Announcement, delivery & contact**
 
 - **Announcement bar text**: the dark strip at the top (leave empty to hide it)
-- **Delivery charge** (Rs.) and **Free delivery above** (Rs.); set it to 0 to switch off free delivery. These update the order form, product pages, FAQ and policies automatically
+- **Delivery charge** (Rs.): currently **0 = free delivery all over Pakistan**. If you ever add a charge, you can also set **Free delivery above** (Rs.). The order form total, product pages, FAQ and delivery policy all update automatically
 - **Delivery time**, **exchange window**, WhatsApp number, phone, email, location, business hours
 - **Social links** (Instagram / Facebook / TikTok)
 - **Analytics**: paste your **Google Analytics 4 ID** (`G-XXXXXXX`) and/or **Meta Pixel ID**. Tracked events: product views, "Order Now" clicks, orders placed (with value), WhatsApp clicks and searches
+
+---
+
+## 5b. Customer reviews
+
+**Admin → Customer reviews → New Review**
+
+- Add **only real reviews** that customers actually sent you, in their own words. Ask before showing their name; first name and last initial (e.g. "Ahmed R.") is common.
+- Fields: name, city, stars (1–5), review text, which shoes they bought, date, and an optional **photo or WhatsApp screenshot**. Screenshots keep their full shape (they are not cropped). **Cover or crop out their phone number first.**
+- **Bought from us** shows a "✓ Verified buyer" tag. **Show on home page** puts the review in the home page's top 3; otherwise the newest are shown. **Hide** takes it off the site without deleting it.
+- Customers can send reviews easily: the **Reviews** page, the home page and the floating **★ Reviews** button (next to the WhatsApp button) lead to a **"Send your review on WhatsApp"** button that opens WhatsApp with a short ready-made form (name, city, shoes, stars, review, optional photo).
+- Tip: a day or two after each delivery, send the customer the link to `/reviews.html` and ask how their pair arrived.
+- Until the first review is added, the Reviews page shows a friendly "our first reviews are on their way" message, and the home page shows just the "Send your review" box.
 
 ---
 
@@ -136,8 +149,8 @@ and open http://localhost:3000. Pages must be opened through a local server, not
 
 - [ ] Real product photos and products (the 12 samples use illustrated placeholder shoes)
 - [x] Your logo is in place: `assets/img/logo.webp` (full crest: hero, about), `logo-mark.webp` / `logo-mark-sm.webp` (round version: header, footer), `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` and the share image `og-image.jpg`. To change it later, replace these files with the same names and sizes.
-- [ ] Delivery charge and free-delivery limit (currently Rs. 250 / Rs. 10,000), delivery time, exchange days
+- [ ] Delivery (currently free all over Pakistan), delivery time, exchange days
 - [ ] Email, Instagram and Facebook links (TikTok is already set to @thriftkulture.pk)
-- [ ] The customer reviews on the home page (`index.html`, sample text) and the brand story (`about.html`)
+- [ ] Your brand story (`about.html`). Add real customer reviews in the admin as they come in (see 5b)
 - [ ] Policy wording in `delivery.html`, `returns.html`, `privacy.html`
 - [ ] `admin/config.yml` → `repo:` (your GitHub username)

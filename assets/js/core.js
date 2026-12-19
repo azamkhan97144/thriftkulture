@@ -64,6 +64,38 @@ export function getSettings() {
   settingsPromise ??= fetch('/data/settings.json').then(r => r.json());
   return settingsPromise;
 }
+let reviewsPromise;
+/** Real customer reviews added in the admin (data/reviews.json), newest first. */
+export function getReviews() {
+  reviewsPromise ??= fetch('/data/reviews.json').then(r => (r.ok ? r.json() : {})).then(d => d.reviews || []).catch(() => []);
+  return reviewsPromise;
+}
+
+/** Ready-made WhatsApp message customers fill in to send a review. */
+export const REVIEW_MESSAGE = "Hi THRIFTKULTURE! I'd like to leave a review ⭐\n\nName:\nCity:\nShoes I bought:\nStars (1-5):\nMy review:\n\n(You can attach a photo of your shoes too!)";
+
+/** One review card. Photos (customer pictures or WhatsApp screenshots) open full size. */
+export function reviewCard(r) {
+  const n = Math.max(1, Math.min(5, Math.round(Number(r.rating) || 5)));
+  const d = r.date ? new Date(String(r.date).slice(0, 10) + 'T00:00:00') : null;
+  const date = d && !isNaN(d) ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const initial = (String(r.name || '?').trim()[0] || '?').toUpperCase();
+  return `<article class="review">
+    <div class="stars" aria-label="${n} out of 5 stars">${'★'.repeat(n)}<span class="stars__off" aria-hidden="true">${'★'.repeat(5 - n)}</span></div>
+    <p>${esc(r.text)}</p>
+    ${r.product ? `<p class="review__product">Bought: ${esc(r.product)}</p>` : ''}
+    ${r.photo ? `<a class="review__photo" href="${esc(r.photo)}" target="_blank" rel="noopener"><img src="${esc(r.photo)}" alt="Photo shared by ${esc(r.name)}" loading="lazy" decoding="async"></a>` : ''}
+    <footer><span class="avatar" aria-hidden="true">${esc(initial)}</span><div>${esc(r.name)}${r.verified ? ' <span class="verified">✓ Verified buyer</span>' : ''}<small>${[r.city, date].filter(Boolean).map(esc).join(' · ')}</small></div></footer>
+  </article>`;
+}
+
+/** "Free delivery all over Pakistan", or the charge set in the admin. */
+export function deliveryText(s) {
+  const charge = Number(s.deliveryCharge || 0), above = Number(s.freeDeliveryAbove || 0);
+  if (!charge) return 'Free delivery all over Pakistan';
+  return above ? `${formatPrice(charge)} delivery nationwide, free on orders above ${formatPrice(above)}` : `${formatPrice(charge)} delivery nationwide`;
+}
+
 export function getProducts() {
   productsPromise ??= fetch('/data/products.json').then(r => r.json())
     .then(data => (Array.isArray(data) ? data : data.products || []).filter(p => !p.hidden).map(normalizeProduct));
@@ -254,7 +286,7 @@ export function sizeTableHTML() {
    LAYOUT: header, footer, floating buttons
    ========================================================================== */
 const NAV = [
-  ['/', 'Home'], ['/shop.html', 'Shop'], ['/size-guide.html', 'Size Guide'],
+  ['/', 'Home'], ['/shop.html', 'Shop'], ['/size-guide.html', 'Size Guide'], ['/reviews.html', 'Reviews'],
   ['/about.html', 'About'], ['/faq.html', 'FAQs'], ['/contact.html', 'Contact']
 ];
 
@@ -343,6 +375,7 @@ function buildFooter(s) {
         <li><a href="/size-guide.html">Size guide</a></li>
       </ul></div>
       <div><h3>Help</h3><ul>
+        <li><a href="/reviews.html">Customer reviews</a></li>
         <li><a href="/faq.html">FAQs</a></li>
         <li><a href="/delivery.html">Delivery policy</a></li>
         <li><a href="/returns.html">Exchange &amp; returns</a></li>
@@ -361,6 +394,7 @@ function buildFooter(s) {
       <span>Advance payment only (no COD) · Orders confirmed on WhatsApp</span>
     </div>
   </footer>
+  ${currentPath() === '/reviews' ? '' : `<a class="fab-reviews" href="/reviews.html"><span aria-hidden="true">★</span> Reviews</a>`}
   <a class="fab-wa" href="${waLink(s, 'Hi THRIFTKULTURE! I have a question.')}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" data-track="contact">${icon.whatsapp}</a>
   <button class="to-top" type="button" aria-label="Back to top">${icon.arrowUp}</button>`;
   document.body.append(...footer.children);
@@ -371,7 +405,7 @@ function buildFooter(s) {
 /** Fill any element with data-setting="key" from settings (used in policy pages). */
 function fillSettings(s) {
   const vals = {
-    deliveryCharge: formatPrice(s.deliveryCharge), freeDeliveryAbove: formatPrice(s.freeDeliveryAbove),
+    deliveryCharge: formatPrice(s.deliveryCharge), freeDeliveryAbove: formatPrice(s.freeDeliveryAbove), deliveryText: deliveryText(s),
     deliveryTime: s.deliveryTime, exchangeDays: s.exchangeDays, email: s.email, phone: s.phoneDisplay,
     location: s.location, hours: s.businessHours, tagline: s.tagline
   };
@@ -447,7 +481,7 @@ export const ready = (async () => {
   try { settings = await getSettings(); }
   catch (e) {
     console.error('Could not load data/settings.json. Open the site through a web server (see README).', e);
-    settings = { brandName: 'THRIFTKULTURE', whatsappNumber: '923307167113', phoneDisplay: '0330 7167113', deliveryCharge: 250, freeDeliveryAbove: 10000, deliveryTime: '3–5 working days', exchangeDays: 7, social: {}, analytics: {} };
+    settings = { brandName: 'THRIFTKULTURE', whatsappNumber: '923307167113', phoneDisplay: '0330 7167113', deliveryCharge: 0, freeDeliveryAbove: 0, deliveryTime: '3–5 working days', exchangeDays: 7, social: {}, analytics: {} };
   }
   buildHeader(settings);
   buildFooter(settings);

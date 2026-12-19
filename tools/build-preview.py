@@ -6,11 +6,8 @@ OUT = os.path.join(ROOT, 'preview-build')
 shutil.rmtree(OUT, ignore_errors=True)
 shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(OUT, 'assets'))
 os.makedirs(os.path.join(OUT, 'data'))
-for f in ['products.json', 'settings.json']:
+for f in ['products.json', 'settings.json', 'reviews.json']:
     shutil.copy(os.path.join(ROOT, 'data', f), os.path.join(OUT, 'data', f))
-s = json.load(open(os.path.join(OUT, 'data/settings.json')))
-s['announcement'] = 'Preview with sample products and placeholder photos · Free delivery on orders above Rs. 10,000'
-json.dump(s, open(os.path.join(OUT, 'data/settings.json'), 'w'), indent=2, ensure_ascii=False)
 
 ABS = re.compile(r'''(["'`(]|, )/(?=assets/|data/|p/|[a-z0-9-]+\.html)''')
 def rel(t):
