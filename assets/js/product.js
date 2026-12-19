@@ -38,7 +38,7 @@ function applySEO() {
   ld.textContent = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.sku, brand: { '@type': 'Brand', name: p.brand },
     image: p.colours.flatMap(c => c.photos).map(absUrl), description: p.description,
-    itemCondition: p.condition === 'Brand New' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition',
+    itemCondition: 'https://schema.org/UsedCondition', // every pair is pre-loved
     offers: { '@type': 'Offer', priceCurrency: 'PKR', price: p.price, url: absUrl(p.url), availability: p.soldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock' }
   });
   document.head.appendChild(ld);
@@ -55,7 +55,7 @@ function render() {
 
   const specLabels = { upper: 'Upper material', lining: 'Lining', sole: 'Sole', closure: 'Closure', heelHeight: 'Heel height', weight: 'Weight', fit: 'Fit', care: 'Care', origin: 'Origin' };
   const specs = Object.entries(p.specs || {}).filter(([, v]) => v).map(([k, v]) => `<tr><th scope="row">${esc(specLabels[k] || k)}</th><td>${esc(v)}</td></tr>`).join('');
-  const condNotes = { 'Brand New': 'Unworn, straight from the box.', 'Like New': 'Worn once or twice. No visible wear.', Excellent: 'Lightly worn with minimal signs of use.', Good: 'Visible wear, fully cleaned and in great working condition.' };
+  const condNotes = { 'Like New': 'Worn once or twice. No visible wear.', Excellent: 'Lightly worn with minimal signs of use.', Good: 'Visible wear, fully cleaned and in great working condition.' };
 
   root.innerHTML = `
   <div class="gallery">
@@ -113,7 +113,7 @@ function render() {
       ${specs ? `<details><summary>Specifications</summary><div class="acc-body"><table class="spec-table">${specs}</table></div></details>` : ''}
       <details><summary>Delivery &amp; exchange</summary><div class="acc-body">
         <p>Orders are confirmed on WhatsApp after <b>advance payment</b>. Delivered in ${esc(settings.deliveryTime)} across Pakistan.</p>
-        <p>Size exchange within ${esc(settings.exchangeDays)} days of delivery if the shoes are unworn and in original condition. <a class="link" href="/delivery.html">Delivery policy</a> · <a class="link" href="/returns.html">Exchange &amp; returns</a></p>
+        <p>Size exchange within ${esc(settings.exchangeDays)} days of delivery if the shoes have not been worn since delivery and are in the same condition. <a class="link" href="/delivery.html">Delivery policy</a> · <a class="link" href="/returns.html">Exchange &amp; returns</a></p>
       </div></details>
     </div>
   </div>`;

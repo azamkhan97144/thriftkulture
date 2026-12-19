@@ -9,7 +9,7 @@ import { ready, getProducts, renderCards, skeletonCards, $, $$, esc, formatPrice
 const grid = $('#grid'), countEl = $('#result-count'), activeEl = $('#active-filters'), panel = $('#filters');
 const LIST_KEYS = ['size', 'cat', 'type', 'brand', 'colour', 'cond'];
 const LABELS = { size: 'UK', cat: '', type: '', brand: '', colour: '', cond: '' };
-const CONDITION_ORDER = ['Brand New', 'Like New', 'Excellent', 'Good'];
+const CONDITION_ORDER = ['Like New', 'Excellent', 'Good'];
 
 grid.innerHTML = skeletonCards(8);
 

@@ -86,8 +86,8 @@ collections:
       - name: condition
         label: Condition
         widget: select
-        options: [Brand New, Like New, Excellent, Good]
-        default: Brand New
+        options: [Like New, Excellent, Good]
+        default: Like New
       - { name: conditionNote, label: Condition note, widget: text, required: false, hint: 'Describe any wear on pre-loved pairs, e.g. "Light creasing on toe box"' }
       - { name: dateAdded, label: Date added, widget: datetime, time_format: false, format: YYYY-MM-DD, default: '{{now}}', hint: 'Used for "Newest" sorting' }
 

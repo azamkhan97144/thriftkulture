@@ -79,7 +79,7 @@ Open **Admin → Products**.
 | **Colours** | Add one entry per colour, each with its own photos. Customers see swatches and the photos switch per colour. Optional per-colour stock if colours differ |
 | **Badges** | *New*, *Sale*, *Few Left*. "Sale -X%" appears automatically when you set an **Old price**, and "Few Left" when 3 or fewer pairs remain |
 | **Home page** | Tick **Featured** to show it in *New arrivals*, or **Best seller** for *Best sellers* |
-| **Condition** | Brand New / Like New / Excellent / Good, plus a note describing any wear |
+| **Condition** | Like New / Excellent / Good (every pair is pre-loved), plus a note describing any wear |
 
 **Photos are automatically converted to WebP, compressed, and centre-cropped to a 1000×1000 square (about 60–100 KB each, quick on mobile data)** when you upload, so you can upload straight from your phone camera.
 
