@@ -52,5 +52,17 @@
     "api/whatsapp.mjs": {
       "maxDuration": 60
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/api/_lib/:path*",
+      "destination": "/404.html",
+      "permanent": false
+    },
+    {
+      "source": "/api/whatsapp.mjs",
+      "destination": "/404.html",
+      "permanent": false
+    }
+  ]
 }
