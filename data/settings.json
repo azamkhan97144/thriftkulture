@@ -1,0 +1,24 @@
+{
+  "brandName": "THRIFTKULTURE",
+  "tagline": "Your trust, our foundation.",
+  "siteUrl": "https://thriftkulture.pk",
+  "announcement": "Free delivery on orders above Rs. 10,000 · Nationwide delivery across Pakistan",
+  "whatsappNumber": "923307167113",
+  "phoneDisplay": "0330 7167113",
+  "email": "hello@thriftkulture.pk",
+  "location": "Online store · Delivering all over Pakistan",
+  "businessHours": "Mon – Sat, 11am – 9pm",
+  "deliveryCharge": 250,
+  "freeDeliveryAbove": 10000,
+  "deliveryTime": "3–5 working days",
+  "exchangeDays": 7,
+  "social": {
+    "instagram": "https://instagram.com/thriftkulture",
+    "facebook": "https://facebook.com/thriftkulture",
+    "tiktok": "https://www.tiktok.com/@thriftkulture.pk"
+  },
+  "analytics": {
+    "googleAnalyticsId": "",
+    "metaPixelId": ""
+  }
+}

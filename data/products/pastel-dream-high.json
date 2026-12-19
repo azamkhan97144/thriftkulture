@@ -1,0 +1,60 @@
+{
+  "name": "Pastel Dream High",
+  "brand": "StreetForm",
+  "sku": "TK-SNK-011",
+  "category": "Women",
+  "type": "Sneakers",
+  "price": 10500,
+  "oldPrice": null,
+  "condition": "Brand New",
+  "conditionNote": "",
+  "dateAdded": "2026-12-17",
+  "featured": true,
+  "bestSeller": false,
+  "soldOut": false,
+  "hidden": false,
+  "salesCount": 9,
+  "badges": [
+    "New"
+  ],
+  "stock": {
+    "uk4_5": 1,
+    "uk5": 2,
+    "uk5_5": 2,
+    "uk6": 2,
+    "uk6_5": 1,
+    "uk7": 1,
+    "uk7_5": 1,
+    "uk8": 0,
+    "uk8_5": 0,
+    "uk9": 0,
+    "uk9_5": 0,
+    "uk10": 0,
+    "uk10_5": 0,
+    "uk11": 0
+  },
+  "colours": [
+    {
+      "name": "Lilac",
+      "hex": "#B9A3E3",
+      "photos": [
+        "/assets/products/tk-011-lilac-1.webp",
+        "/assets/products/tk-011-lilac-2.webp",
+        "/assets/products/tk-011-lilac-3.webp"
+      ]
+    }
+  ],
+  "description": "Soft lilac high-tops with a cream midsole. Pastel without being plain.",
+  "specs": {
+    "upper": "Premium leather",
+    "lining": "Breathable textile",
+    "sole": "Rubber cupsole",
+    "closure": "Lace-up",
+    "heelHeight": "3.5 cm",
+    "weight": "410 g (UK 6)",
+    "fit": "True to size",
+    "care": "Wipe clean with a damp cloth. Air dry away from direct sunlight.",
+    "origin": "Imported"
+  },
+  "video": ""
+}

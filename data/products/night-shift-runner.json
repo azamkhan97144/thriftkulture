@@ -1,0 +1,58 @@
+{
+  "name": "Night Shift Runner",
+  "brand": "StreetForm",
+  "sku": "TK-SNK-007",
+  "category": "Men",
+  "type": "Sneakers",
+  "price": 9200,
+  "oldPrice": null,
+  "condition": "Good",
+  "conditionNote": "Visible creasing on the toe box and light sole wear. Deep-cleaned and sanitised.",
+  "dateAdded": "2026-11-15",
+  "featured": false,
+  "bestSeller": false,
+  "soldOut": false,
+  "hidden": false,
+  "salesCount": 27,
+  "badges": [],
+  "stock": {
+    "uk4_5": 0,
+    "uk5": 0,
+    "uk5_5": 0,
+    "uk6": 0,
+    "uk6_5": 0,
+    "uk7": 0,
+    "uk7_5": 0,
+    "uk8": 1,
+    "uk8_5": 0,
+    "uk9": 1,
+    "uk9_5": 0,
+    "uk10": 0,
+    "uk10_5": 0,
+    "uk11": 0
+  },
+  "colours": [
+    {
+      "name": "Black / Mango",
+      "hex": "#1E2B26",
+      "photos": [
+        "/assets/products/tk-007-black-1.webp",
+        "/assets/products/tk-007-black-2.webp",
+        "/assets/products/tk-007-black-3.webp"
+      ]
+    }
+  ],
+  "description": "A lightweight runner in stealth black with mango hits. Breathable mesh upper and a responsive foam midsole.",
+  "specs": {
+    "upper": "Engineered mesh",
+    "lining": "Breathable textile",
+    "sole": "Foam midsole, rubber outsole",
+    "closure": "Lace-up",
+    "heelHeight": "3 cm",
+    "weight": "290 g (UK 8)",
+    "fit": "True to size",
+    "care": "Wipe clean with a damp cloth. Air dry away from direct sunlight.",
+    "origin": "Imported"
+  },
+  "video": ""
+}

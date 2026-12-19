@@ -1,0 +1,85 @@
+{
+  "name": "Jade Runner Low",
+  "brand": "Kulture Originals",
+  "sku": "TK-SNK-001",
+  "category": "Men",
+  "type": "Sneakers",
+  "price": 8500,
+  "oldPrice": 10500,
+  "condition": "Brand New",
+  "conditionNote": "",
+  "dateAdded": "2026-12-15",
+  "featured": true,
+  "bestSeller": true,
+  "soldOut": false,
+  "hidden": false,
+  "salesCount": 48,
+  "badges": [
+    "New"
+  ],
+  "stock": {
+    "uk4_5": 0,
+    "uk5": 0,
+    "uk5_5": 0,
+    "uk6": 1,
+    "uk6_5": 2,
+    "uk7": 3,
+    "uk7_5": 2,
+    "uk8": 4,
+    "uk8_5": 2,
+    "uk9": 3,
+    "uk9_5": 1,
+    "uk10": 2,
+    "uk10_5": 0,
+    "uk11": 1
+  },
+  "colours": [
+    {
+      "name": "Jade / White",
+      "hex": "#00A86B",
+      "photos": [
+        "/assets/products/tk-001-jade-1.webp",
+        "/assets/products/tk-001-jade-2.webp",
+        "/assets/products/tk-001-jade-3.webp"
+      ]
+    },
+    {
+      "name": "Black / Coral",
+      "hex": "#1E2B26",
+      "photos": [
+        "/assets/products/tk-001-black-1.webp",
+        "/assets/products/tk-001-black-2.webp",
+        "/assets/products/tk-001-black-3.webp"
+      ],
+      "stock": {
+        "uk4_5": 0,
+        "uk5": 0,
+        "uk5_5": 0,
+        "uk6": 0,
+        "uk6_5": 0,
+        "uk7": 1,
+        "uk7_5": 0,
+        "uk8": 2,
+        "uk8_5": 0,
+        "uk9": 1,
+        "uk9_5": 0,
+        "uk10": 0,
+        "uk10_5": 0,
+        "uk11": 0
+      }
+    }
+  ],
+  "description": "A clean everyday low-top with a soft cushioned midsole and a jade wave panel. Built to go from campus to café without missing a beat.",
+  "specs": {
+    "upper": "Full-grain leather with suede overlays",
+    "lining": "Breathable textile",
+    "sole": "Rubber cupsole",
+    "closure": "Lace-up",
+    "heelHeight": "3 cm",
+    "weight": "380 g (UK 8)",
+    "fit": "True to size",
+    "care": "Wipe clean with a damp cloth. Air dry away from direct sunlight.",
+    "origin": "Imported"
+  },
+  "video": ""
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Coastline Sandal",
+  "brand": "Velo",
+  "sku": "TK-SND-006",
+  "category": "Women",
+  "type": "Sandals",
+  "price": 3800,
+  "oldPrice": null,
+  "condition": "Like New",
+  "conditionNote": "Tried on, never worn outside.",
+  "dateAdded": "2026-11-20",
+  "featured": false,
+  "bestSeller": false,
+  "soldOut": false,
+  "hidden": false,
+  "salesCount": 19,
+  "badges": [],
+  "stock": {
+    "uk4_5": 1,
+    "uk5": 1,
+    "uk5_5": 2,
+    "uk6": 1,
+    "uk6_5": 1,
+    "uk7": 1,
+    "uk7_5": 0,
+    "uk8": 0,
+    "uk8_5": 0,
+    "uk9": 0,
+    "uk9_5": 0,
+    "uk10": 0,
+    "uk10_5": 0,
+    "uk11": 0
+  },
+  "colours": [
+    {
+      "name": "Tan",
+      "hex": "#C89B6D",
+      "photos": [
+        "/assets/products/tk-006-tan-1.webp",
+        "/assets/products/tk-006-tan-2.webp",
+        "/assets/products/tk-006-tan-3.webp"
+      ]
+    }
+  ],
+  "description": "Strappy flat sandals with a cushioned footbed and an adjustable ankle buckle. Summer-ready.",
+  "specs": {
+    "upper": "Vegan leather straps",
+    "lining": "Microfibre",
+    "sole": "Rubber",
+    "closure": "Buckle strap",
+    "heelHeight": "1.5 cm",
+    "weight": "180 g (UK 5)",
+    "fit": "True to size",
+    "care": "Wipe clean with a damp cloth. Air dry away from direct sunlight.",
+    "origin": "Imported"
+  },
+  "video": ""
+}

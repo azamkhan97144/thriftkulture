@@ -1,0 +1,69 @@
+{
+  "name": "Sunrise High-Top",
+  "brand": "StreetForm",
+  "sku": "TK-SNK-002",
+  "category": "Unisex",
+  "type": "Sneakers",
+  "price": 11900,
+  "oldPrice": null,
+  "condition": "Like New",
+  "conditionNote": "Worn once indoors. No creasing, original box included.",
+  "dateAdded": "2026-12-12",
+  "featured": true,
+  "bestSeller": false,
+  "soldOut": false,
+  "hidden": false,
+  "salesCount": 31,
+  "badges": [
+    "New"
+  ],
+  "stock": {
+    "uk4_5": 0,
+    "uk5": 1,
+    "uk5_5": 0,
+    "uk6": 2,
+    "uk6_5": 0,
+    "uk7": 1,
+    "uk7_5": 0,
+    "uk8": 2,
+    "uk8_5": 0,
+    "uk9": 1,
+    "uk9_5": 0,
+    "uk10": 1,
+    "uk10_5": 0,
+    "uk11": 0
+  },
+  "colours": [
+    {
+      "name": "Coral",
+      "hex": "#FF7F50",
+      "photos": [
+        "/assets/products/tk-002-coral-1.webp",
+        "/assets/products/tk-002-coral-2.webp",
+        "/assets/products/tk-002-coral-3.webp"
+      ]
+    },
+    {
+      "name": "Cream",
+      "hex": "#F3E7D3",
+      "photos": [
+        "/assets/products/tk-002-cream-1.webp",
+        "/assets/products/tk-002-cream-2.webp",
+        "/assets/products/tk-002-cream-3.webp"
+      ]
+    }
+  ],
+  "description": "A bold high-top silhouette in sunrise coral with a padded collar for ankle comfort. Statement colour, all-day wear.",
+  "specs": {
+    "upper": "Premium leather",
+    "lining": "Breathable textile",
+    "sole": "Rubber cupsole",
+    "closure": "Lace-up",
+    "heelHeight": "3.5 cm",
+    "weight": "460 g (UK 8)",
+    "fit": "Runs small: go half a size up",
+    "care": "Wipe clean with a damp cloth. Air dry away from direct sunlight.",
+    "origin": "Imported"
+  },
+  "video": ""
+}

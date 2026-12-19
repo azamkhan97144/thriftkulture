@@ -1,0 +1,58 @@
+{
+  "name": "Weekend Loafer",
+  "brand": "Oxbridge & Co.",
+  "sku": "TK-CSL-009",
+  "category": "Men",
+  "type": "Casual",
+  "price": 7500,
+  "oldPrice": 9000,
+  "condition": "Excellent",
+  "conditionNote": "Minor scuff on the left heel, barely visible.",
+  "dateAdded": "2026-11-05",
+  "featured": false,
+  "bestSeller": false,
+  "soldOut": false,
+  "hidden": false,
+  "salesCount": 33,
+  "badges": [],
+  "stock": {
+    "uk4_5": 0,
+    "uk5": 0,
+    "uk5_5": 0,
+    "uk6": 0,
+    "uk6_5": 0,
+    "uk7": 1,
+    "uk7_5": 0,
+    "uk8": 2,
+    "uk8_5": 1,
+    "uk9": 1,
+    "uk9_5": 0,
+    "uk10": 1,
+    "uk10_5": 0,
+    "uk11": 0
+  },
+  "colours": [
+    {
+      "name": "Navy Suede",
+      "hex": "#2C3E66",
+      "photos": [
+        "/assets/products/tk-009-navy-1.webp",
+        "/assets/products/tk-009-navy-2.webp",
+        "/assets/products/tk-009-navy-3.webp"
+      ]
+    }
+  ],
+  "description": "Soft suede penny loafers that dress up chinos and dress down a suit. Slip on and go.",
+  "specs": {
+    "upper": "Suede",
+    "lining": "Leather",
+    "sole": "Rubber",
+    "closure": "Slip-on",
+    "heelHeight": "2 cm",
+    "weight": "350 g (UK 8)",
+    "fit": "True to size",
+    "care": "Brush with a suede brush. Use suede protector spray.",
+    "origin": "Imported"
+  },
+  "video": ""
+}

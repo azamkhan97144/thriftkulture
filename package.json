@@ -1,0 +1,9 @@
+{
+  "name": "thriftkulture",
+  "private": true,
+  "description": "THRIFTKULTURE footwear store: static site + Sveltia CMS admin",
+  "scripts": {
+    "build": "node tools/build-data.js",
+    "start": "node tools/build-data.js && npx --yes serve -l 3000 ."
+  }
+}

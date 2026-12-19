@@ -1,0 +1,221 @@
+# ==========================================================================
+# THRIFTKULTURE admin panel configuration (Sveltia CMS)
+# Open https://YOUR-SITE/admin to use it. See README.md → "Admin panel".
+# ==========================================================================
+
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/thriftkulture   # ← change to your GitHub repository
+  branch: main
+  # Sign-in: "Sign in with GitHub" uses Netlify's free OAuth service (default).
+  # "Sign in with token" also works on any host (paste a GitHub access token).
+  commit_messages:
+    create: 'Add product: {{slug}}'
+    update: 'Update {{collection}}: {{slug}}'
+    delete: 'Delete product: {{slug}}'
+    uploadMedia: 'Upload photo {{path}}'
+    deleteMedia: 'Delete photo {{path}}'
+
+app_title: THRIFTKULTURE Admin
+site_url: https://thriftkulture.pk
+logo_url: /assets/img/logo-mark.svg
+
+# Uploaded photos go here and are automatically converted to WebP,
+# resized/cropped to max 1200×1200 square, and compressed.
+media_folder: assets/products
+public_folder: /assets/products
+media_libraries:
+  default:
+    config:
+      max_file_size: 20000000      # 20 MB (phone photos are fine)
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1200
+          height: 1200
+          fit: aspect-crop          # centre-crops to a square, never upscales
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ------------------------------------------------------------------ PRODUCTS
+  - name: products
+    label: Products
+    label_singular: Product
+    description: Add, edit, duplicate or delete shoes. Changes go live about a minute after saving.
+    folder: data/products
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: '{{name}}'                # file name = web address, e.g. /p/jade-runner-low.html
+    identifier_field: name
+    summary: '{{name}} · Rs. {{price}} · {{condition}}{{soldOut | ternary(" · SOLD OUT", "")}}{{hidden | ternary(" · HIDDEN", "")}}'
+    thumbnail: colours.*.photos.*
+    sortable_fields:
+      fields: [name, price, dateAdded, salesCount]
+      default: { field: dateAdded, direction: descending }
+    view_filters:
+      filters:
+        - { name: soldout, label: Sold out, field: soldOut, pattern: true }
+        - { name: hidden, label: Hidden, field: hidden, pattern: true }
+        - { name: featured, label: Featured, field: featured, pattern: true }
+        - { name: best, label: Best sellers, field: bestSeller, pattern: true }
+    view_groups:
+      groups:
+        - { name: category, label: Category, field: category }
+        - { name: type, label: Type, field: type }
+    fields:
+      - { name: name, label: Product name, widget: string, hint: 'e.g. Jade Runner Low' }
+      - { name: brand, label: Brand, widget: string }
+      - { name: sku, label: Product code / SKU, widget: string, required: false, hint: 'Shown on the product page and in WhatsApp orders, e.g. TK-SNK-013' }
+      - name: category
+        label: Category
+        widget: select
+        options: [Men, Women, Unisex, Kids]
+      - name: type
+        label: Type
+        widget: select
+        options: [Sneakers, Formal, Casual, Sandals, Slides, Boots, Loafers]
+      - { name: price, label: Price (Rs.), widget: number, value_type: int, min: 0 }
+      - { name: oldPrice, label: Old price (Rs.), widget: number, value_type: int, min: 0, required: false, hint: 'Fill only if on sale: shown struck through with a "Sale -X%" badge' }
+      - name: condition
+        label: Condition
+        widget: select
+        options: [Brand New, Like New, Excellent, Good]
+        default: Brand New
+      - { name: conditionNote, label: Condition note, widget: text, required: false, hint: 'Describe any wear on pre-loved pairs, e.g. "Light creasing on toe box"' }
+      - { name: dateAdded, label: Date added, widget: datetime, time_format: false, format: YYYY-MM-DD, default: '{{now}}', hint: 'Used for "Newest" sorting' }
+
+      - name: stock
+        label: Stock per size (UK)
+        widget: object
+        hint: 'Number of pairs per size. 0 = shown greyed-out as sold out.'
+        fields:
+          - { name: uk4_5, label: UK 4.5, widget: number, value_type: int, min: 0, default: 0 }
+          - { name: uk5, label: UK 5, widget: number, value_type: int, min: 0, default: 0 }
+          - { name: uk5_5, label: UK 5.5, widget: number, value_type: int, min: 0, default: 0 }
+          - { name: uk6, label: UK 6, widget: number, value_type: int, min: 0, default: 0 }
+          - { name: uk6_5, label: UK 6.5, widget: number, value_type: int, min: 0, default: 0 }
+          - { name: uk7, label: UK 7, widget: number, value_type: int, min: 0, default: 0 }
+          - { name: uk7_5, label: UK 7.5, widget: number, value_type: int, min: 0, default: 0 }
+          - { name: uk8, label: UK 8, widget: number, value_type: int, min: 0, default: 0 }
+          - { name: uk8_5, label: UK 8.5, widget: number, value_type: int, min: 0, default: 0 }
+          - { name: uk9, label: UK 9, widget: number, value_type: int, min: 0, default: 0 }
+          - { name: uk9_5, label: UK 9.5, widget: number, value_type: int, min: 0, default: 0 }
+          - { name: uk10, label: UK 10, widget: number, value_type: int, min: 0, default: 0 }
+          - { name: uk10_5, label: UK 10.5, widget: number, value_type: int, min: 0, default: 0 }
+          - { name: uk11, label: UK 11, widget: number, value_type: int, min: 0, default: 0 }
+
+      - name: colours
+        label: Colours & photos
+        label_singular: Colour
+        widget: list
+        min: 1
+        hint: 'Add one entry per colour. Drag photos to reorder: the FIRST photo is the main photo.'
+        summary: '{{name}}'
+        fields:
+          - { name: name, label: Colour name, widget: string, hint: 'e.g. Jade / White' }
+          - { name: hex, label: Swatch colour, widget: color, default: '#00A86B' }
+          - name: photos
+            label: Photos (first = main)
+            label_singular: Photo
+            widget: list
+            min: 1
+            field: { name: photo, label: Photo, widget: image, hint: 'Square photo, plain light background, at least 1200×1200' }
+          - name: stock
+            label: Stock for this colour only (optional)
+            widget: object
+            required: false
+            collapsed: true
+            hint: 'Leave empty to use the main "Stock per size" above. Fill only if colours have different stock.'
+            fields:
+              - { name: uk4_5, label: UK 4.5, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: uk5, label: UK 5, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: uk5_5, label: UK 5.5, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: uk6, label: UK 6, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: uk6_5, label: UK 6.5, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: uk7, label: UK 7, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: uk7_5, label: UK 7.5, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: uk8, label: UK 8, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: uk8_5, label: UK 8.5, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: uk9, label: UK 9, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: uk9_5, label: UK 9.5, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: uk10, label: UK 10, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: uk10_5, label: UK 10.5, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: uk11, label: UK 11, widget: number, value_type: int, min: 0, default: 0 }
+
+      - name: badges
+        label: Badges
+        widget: select
+        multiple: true
+        required: false
+        options: [New, Sale, Few Left]
+        hint: '"Sale" is added automatically when an old price is set, and "Few Left" when 3 or fewer pairs remain.'
+      - { name: featured, label: Featured on home page (New arrivals), widget: boolean, default: false }
+      - { name: bestSeller, label: Show in Best sellers, widget: boolean, default: false }
+      - { name: salesCount, label: Pairs sold (for "Best sellers" sorting), widget: number, value_type: int, min: 0, default: 0, required: false }
+      - { name: soldOut, label: Mark whole product as SOLD OUT, widget: boolean, default: false, hint: 'Keeps it visible with a "Sold Out" badge and an "Ask on WhatsApp" button' }
+      - { name: hidden, label: Hide from website (without deleting), widget: boolean, default: false }
+
+      - { name: description, label: Description, widget: text }
+      - name: specs
+        label: Specifications
+        widget: object
+        collapsed: true
+        fields:
+          - { name: upper, label: Upper material, widget: string, required: false }
+          - { name: lining, label: Lining, widget: string, required: false }
+          - { name: sole, label: Sole, widget: string, required: false }
+          - { name: closure, label: Closure type, widget: string, required: false }
+          - { name: heelHeight, label: Heel height, widget: string, required: false }
+          - { name: weight, label: Weight, widget: string, required: false }
+          - name: fit
+            label: Fit
+            widget: select
+            required: false
+            options: [True to size, 'Runs small: go half a size up', 'Runs large: go half a size down']
+          - { name: care, label: Care instructions, widget: text, required: false }
+          - { name: origin, label: Origin, widget: string, required: false }
+      - { name: video, label: Product video (optional), widget: file, required: false, media_folder: /assets/products, hint: 'Short MP4, under 10 MB' }
+
+  # ------------------------------------------------------------------ SETTINGS
+  - name: settings
+    label: Store settings
+    files:
+      - name: general
+        label: Announcement, delivery & contact
+        file: data/settings.json
+        format: json
+        fields:
+          - { name: announcement, label: Announcement bar text, widget: string, required: false, hint: 'Leave empty to hide the bar' }
+          - { name: deliveryCharge, label: Delivery charge (Rs.), widget: number, value_type: int, min: 0 }
+          - { name: freeDeliveryAbove, label: Free delivery above (Rs.), widget: number, value_type: int, min: 0, hint: 'Set 0 to turn free delivery off' }
+          - { name: deliveryTime, label: Delivery time, widget: string, hint: 'e.g. 3–5 working days' }
+          - { name: exchangeDays, label: Exchange window (days), widget: number, value_type: int, min: 0 }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: whatsappNumber, label: 'WhatsApp number (format 923XXXXXXXXX, no +)', widget: string, pattern: ['^92\d{10}$', 'Use format 923001234567'] }
+          - { name: phoneDisplay, label: Phone (as displayed), widget: string }
+          - { name: email, label: Email, widget: string, required: false }
+          - { name: location, label: Location, widget: string, required: false }
+          - { name: businessHours, label: Business hours, widget: string, required: false }
+          - name: social
+            label: Social links
+            widget: object
+            fields:
+              - { name: instagram, label: Instagram URL, widget: string, required: false }
+              - { name: facebook, label: Facebook URL, widget: string, required: false }
+              - { name: tiktok, label: TikTok URL, widget: string, required: false }
+          - name: analytics
+            label: Analytics
+            widget: object
+            collapsed: true
+            fields:
+              - { name: googleAnalyticsId, label: Google Analytics 4 ID (G-XXXXXXX), widget: string, required: false }
+              - { name: metaPixelId, label: Meta Pixel ID, widget: string, required: false }
+          - { name: brandName, label: Brand name, widget: hidden, default: THRIFTKULTURE }
+          - { name: siteUrl, label: Website address, widget: string, hint: 'e.g. https://thriftkulture.pk (used for sitemap and share previews)' }
