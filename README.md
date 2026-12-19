@@ -16,7 +16,7 @@ A fast, mobile-first shoe store. Customers browse, filter by UK size, and order 
 | `assets/products/` | Product photos |
 | `assets/img/` | Logo, favicon, hero image, social share image |
 | `assets/css/style.css` | All styling. The colour palette (charcoal grey, light green, logo gold) is at the very top |
-| `assets/js/` | `core.js` (header, footer, intro, cursor, search), `shop.js`, `product.js` (gallery + order flow), `home.js` |
+| `assets/js/` | `core.js` (header, footer, intro, search), `tk-cursor.js` (golden boot cursor), `shop.js`, `product.js` (gallery + order flow), `home.js` |
 | `tools/build-data.js` | The build step that publishes your products |
 
 ---
@@ -124,7 +124,7 @@ and open http://localhost:3000. Pages must be opened through a local server, not
 ## 8. Features at a glance
 
 - **Branded intro**: your crest rises out of the dark with a gold light sweep and the tagline, then a curtain reveals the page (about 2–3 s, **Skip** button). Plays once per visit and doubles as the loading screen. Users with "reduce motion" on get a simple logo fade.
-- **Logo cursor** on desktop: your round crest with a trailing ring, grows on clickable items, returns to the normal cursor in form fields, and is hidden on phones and tablets.
+- **Golden boot cursor** on desktop (`assets/js/tk-cursor.js`): faces the way the mouse moves, throws sparks, grows and glows over buttons and product cards, kicks on every click, does little practice kicks when the mouse rests, switches to the normal text cursor in form fields, and is hidden on phones and tablets.
 - **Size filter** (multi-select UK 4.5–11) plus category, type, brand, colour, condition, price range, sort and instant search. Filters stay in the URL, so **Back** keeps them. Mobile gets a slide-up panel.
 - **Product page**: gallery with thumbnails, hover zoom, full-screen swipeable lightbox, optional video, colour and size selectors (sold-out sizes crossed out), quantity limited to stock, size-guide popup, specs, sharing (WhatsApp / Facebook / copy link), related and recently viewed.
 - **Order flow**: pre-filled form, Pakistani phone validation (03XXXXXXXXX), delivery total, advance-payment notice and checkbox, unique order ID (`TK-YYYYMMDD-XXXX`), double-submit protection, a WhatsApp redirect, and a thank-you screen with "Open WhatsApp again".
@@ -135,7 +135,7 @@ and open http://localhost:3000. Pages must be opened through a local server, not
 ## 9. Things to replace before launch
 
 - [ ] Real product photos and products (the 12 samples use illustrated placeholder shoes)
-- [x] Your logo is in place: `assets/img/logo.webp` (full crest: intro, hero, about), `logo-mark.webp` / `logo-mark-sm.webp` (round version: header, footer, cursor), `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` and the share image `og-image.jpg`. To change it later, replace these files with the same names and sizes.
+- [x] Your logo is in place: `assets/img/logo.webp` (full crest: intro, hero, about), `logo-mark.webp` / `logo-mark-sm.webp` (round version: header, footer), `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` and the share image `og-image.jpg`. To change it later, replace these files with the same names and sizes.
 - [ ] Delivery charge and free-delivery limit (currently Rs. 250 / Rs. 10,000), delivery time, exchange days
 - [ ] Email, Instagram and Facebook links (TikTok is already set to @thriftkulture.pk)
 - [ ] The customer reviews on the home page (`index.html`, sample text) and the brand story (`about.html`)

@@ -488,39 +488,7 @@ function runIntro() {
   setTimeout(leave, MAX);
 }
 
-/* ==========================================================================
-   CUSTOM CURSOR: desktop/fine pointers only, rAF-driven with trailing ring
-   ========================================================================== */
-function initCursor() {
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || reduceMotion) return;
-  const dot = document.createElement('div'); dot.className = 'tk-cursor'; dot.setAttribute('aria-hidden', 'true'); // shows your round logo (see CSS)
-  const ring = document.createElement('div'); ring.className = 'tk-cursor-ring'; ring.setAttribute('aria-hidden', 'true');
-  document.body.append(ring, dot);
-  document.body.classList.add('has-cursor', 'cursor-hidden');
-
-  let mx = -100, my = -100, rx = -100, ry = -100, running = false;
-  const loop = () => {
-    rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-    dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-    if (Math.abs(mx - rx) > .1 || Math.abs(my - ry) > .1) requestAnimationFrame(loop); else running = false;
-  };
-  const kick = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
-  const INTERACTIVE = 'a, button, [role="button"], label, summary, .card, .swatch, .size-btn, .thumb, select';
-  const FIELD = 'input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, [contenteditable]';
-
-  addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY; kick();
-    const t = e.target;
-    const inField = t.closest?.(FIELD);
-    document.body.classList.toggle('cursor-hidden', !!inField);
-    document.body.classList.toggle('cursor-hover', !inField && !!t.closest?.(INTERACTIVE));
-  }, { passive: true });
-  addEventListener('mousedown', () => document.body.classList.add('cursor-down'));
-  addEventListener('mouseup', () => document.body.classList.remove('cursor-down'));
-  document.addEventListener('mouseleave', () => document.body.classList.add('cursor-hidden'));
-  document.addEventListener('mouseenter', () => document.body.classList.remove('cursor-hidden'));
-}
+/* Custom cursor: the golden boot lives in its own file, assets/js/tk-cursor.js */
 
 /* ---------- Smooth page transition on internal links ---------- */
 function initPageTransitions() {
@@ -556,7 +524,6 @@ export const ready = (async () => {
   buildFooter(settings);
   buildSearch();
   fillSettings(settings);
-  initCursor();
   initPageTransitions();
   observeReveal();
   loadAnalytics(settings.analytics);
