@@ -2,7 +2,7 @@
    THRIFTKULTURE: core script (loaded on every page)
    - Loads settings.json + products.json
    - Builds header, footer, announcement bar, floating buttons, search
-   - Branded intro (once per visit), custom cursor, scroll reveal
+   - Kept light on purpose: no intro, no animations, no scroll effects
    - Shared helpers (price formatting, product cards, analytics, modals)
    You normally do NOT need to edit this file: change data/*.json instead.
    ========================================================================== */
@@ -18,7 +18,6 @@ export const SIZE_CHART = [
   ['10.5', '45', '11', '12.5', '28.8'], ['11', '46', '11.5', '13', '29.2']
 ];
 
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Icons (inline SVG, no icon font needed) ---------- */
 export const icon = {
@@ -62,11 +61,11 @@ export const formatPrice = n => 'Rs. ' + Number(n || 0).toLocaleString('en-PK', 
 /* ---------- Data loading ---------- */
 let settingsPromise, productsPromise;
 export function getSettings() {
-  settingsPromise ??= fetch('/data/settings.json', { cache: 'no-cache' }).then(r => r.json());
+  settingsPromise ??= fetch('/data/settings.json').then(r => r.json());
   return settingsPromise;
 }
 export function getProducts() {
-  productsPromise ??= fetch('/data/products.json', { cache: 'no-cache' }).then(r => r.json())
+  productsPromise ??= fetch('/data/products.json').then(r => r.json())
     .then(data => (Array.isArray(data) ? data : data.products || []).filter(p => !p.hidden).map(normalizeProduct));
   return productsPromise;
 }
@@ -136,12 +135,15 @@ function sizeSummary(p) {
   return `UK ${s[0]} – ${s[s.length - 1]} · ${s.length} sizes`;
 }
 
+// Phones can't hover, so they skip the second "hover" photo: half the image data on mobile
+const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
 export function productCard(p) {
-  return `<article class="card reveal${p.soldOut ? ' is-soldout' : ''}">
+  return `<article class="card${p.soldOut ? ' is-soldout' : ''}">
     <a href="${p.url}" aria-label="${esc(p.name)} by ${esc(p.brand)}, ${formatPrice(p.price)}">
       <div class="card__media skeleton">
         <img class="img-main" src="${esc(p.image)}" alt="${esc(p.name)} (${esc(p.colours[0].name)})" loading="lazy" decoding="async" width="800" height="800">
-        <img class="img-alt" src="${esc(p.image2)}" alt="" aria-hidden="true" loading="lazy" decoding="async" width="800" height="800">
+        ${canHover && p.image2 ? `<img class="img-alt" src="${esc(p.image2)}" alt="" aria-hidden="true" loading="lazy" decoding="async" width="800" height="800">` : ''}
         ${badgesHTML(p)}
         <span class="card__cta" aria-hidden="true">${icon.arrowRight}</span>
       </div>
@@ -159,11 +161,10 @@ export function skeletonCards(n = 8) {
   return Array.from({ length: n }, () => `<div class="card" aria-hidden="true"><div class="card__media skeleton"></div><div class="card__body"><div class="skel-line skeleton" style="width:40%"></div><div class="skel-line skeleton" style="width:80%"></div><div class="skel-line skeleton" style="width:50%"></div></div></div>`).join('');
 }
 
-/** Render cards into a container, then wire up image skeletons + reveal. */
+/** Render cards into a container, then wire up image placeholders. */
 export function renderCards(container, products) {
   container.innerHTML = products.map(productCard).join('');
   hydrateImages(container);
-  observeReveal(container);
 }
 
 export function hydrateImages(root = document) {
@@ -173,17 +174,6 @@ export function hydrateImages(root = document) {
     const done = () => { m.classList.remove('skeleton'); m.classList.add('is-loaded'); };
     if (img.complete && img.naturalWidth) done(); else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }
   });
-}
-
-/* ---------- Scroll reveal ---------- */
-let revealObserver;
-export function observeReveal(root = document) {
-  const els = $$('.reveal:not(.is-in)', root);
-  if (reduceMotion || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('is-in')); return; }
-  revealObserver ??= new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); revealObserver.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-  els.forEach((e, i) => { e.style.transitionDelay = `${Math.min(i % 4, 3) * 70}ms`; revealObserver.observe(e); });
 }
 
 /* ---------- WhatsApp ---------- */
@@ -374,7 +364,7 @@ function buildFooter(s) {
   <a class="fab-wa" href="${waLink(s, 'Hi THRIFTKULTURE! I have a question.')}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" data-track="contact">${icon.whatsapp}</a>
   <button class="to-top" type="button" aria-label="Back to top">${icon.arrowUp}</button>`;
   document.body.append(...footer.children);
-  $('.to-top').addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+  $('.to-top').addEventListener('click', () => scrollTo(0, 0));
   $('.fab-wa').addEventListener('click', () => track('contact', { method: 'whatsapp_fab' }));
 }
 
@@ -449,87 +439,10 @@ function buildSearch() {
 }
 
 /* ==========================================================================
-   INTRO ANIMATION: gold frame, THRIFTKULTURE rises letter by letter, counter, upward wipe.
-   Plays once per browser session (sessionStorage). Doubles as loader:
-   it leaves when the page has loaded, never before 2.2s or after 3s.
-   ========================================================================== */
-function runIntro() {
-  const root = document.documentElement;
-  if (!root.classList.contains('tk-intro')) return;
-  try { sessionStorage.setItem('tk_intro_seen', '1'); } catch (e) { /* storage blocked */ }
-
-  // Wordmark split into letters so each one can rise on its own; KULTURE is gold
-  const letters = [...'THRIFTKULTURE'].map((c, i) =>
-    `<span class="ch${i > 5 ? ' ch--gold' : ''}" style="--i:${i}"><span>${c}</span></span>`).join('');
-  const el = document.createElement('div');
-  el.className = 'intro' + (reduceMotion ? ' intro--simple' : '');
-  el.setAttribute('role', 'presentation');
-  el.innerHTML = `
-    <div class="intro__frame" aria-hidden="true">
-      <span class="intro__meta intro__meta--tl">Premium Footwear</span>
-      <span class="intro__meta intro__meta--tr">Pakistan</span>
-      <span class="intro__count">000</span>
-    </div>
-    <div class="intro__stage">
-      <div class="intro__word" aria-label="THRIFTKULTURE">${letters}</div>
-      <span class="intro__rule" aria-hidden="true"></span>
-      <p class="intro__sub">Curated sneakers &amp; footwear</p>
-    </div>
-    <button class="intro__skip" type="button">Skip <span aria-hidden="true">→</span></button>`;
-  document.body.appendChild(el);
-  root.classList.remove('tk-intro'); // overlay now covers the page
-
-  const start = performance.now();
-  const MIN = reduceMotion ? 700 : 2200, MAX = 3000;
-  const count = $('.intro__count', el);
-  let gone = false, loaded = false;
-  // Counter follows the animation, and waits at 96 until the page has loaded
-  const tick = () => {
-    if (gone) return;
-    const p = Math.min((performance.now() - start) / MIN, loaded ? 1 : 0.96);
-    count.textContent = String(Math.round(p * 100)).padStart(3, '0');
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-  const leave = () => {
-    if (gone) return; gone = true;
-    count.textContent = '100';
-    el.classList.add('is-leaving');
-    setTimeout(() => el.remove(), reduceMotion ? 350 : 950);
-  };
-  $('.intro__skip', el).addEventListener('click', leave);
-  addEventListener('keydown', e => { if (e.key === 'Escape') leave(); }, { once: true });
-  const whenLoaded = () => { loaded = true; setTimeout(leave, Math.max(0, MIN - (performance.now() - start))); };
-  if (document.readyState === 'complete') whenLoaded(); else addEventListener('load', whenLoaded, { once: true });
-  setTimeout(leave, MAX);
-}
-
-/* Custom cursor: the golden boot lives in its own file, assets/js/tk-cursor.js */
-
-/* ---------- Smooth page transition on internal links ---------- */
-function initPageTransitions() {
-  if (reduceMotion) return;
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href]');
-    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-    if (a.target === '_blank' || a.hasAttribute('download')) return;
-    const url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
-    if (url.href === location.href) return;
-    e.preventDefault();
-    document.body.classList.add('is-leaving');
-    setTimeout(() => { location.href = url.href; }, 200);
-  });
-  // Restore when coming back via bfcache
-  addEventListener('pageshow', e => { if (e.persisted) document.body.classList.remove('is-leaving'); });
-}
-
-/* ==========================================================================
    BOOT
    ========================================================================== */
 export const ready = (async () => {
   document.documentElement.classList.remove('no-js');
-  runIntro();
   let settings;
   try { settings = await getSettings(); }
   catch (e) {
@@ -540,8 +453,8 @@ export const ready = (async () => {
   buildFooter(settings);
   buildSearch();
   fillSettings(settings);
-  initPageTransitions();
-  observeReveal();
-  loadAnalytics(settings.analytics);
+  // Tracking scripts wait until the page is fully shown, so they never slow it down
+  if (document.readyState === 'complete') loadAnalytics(settings.analytics);
+  else addEventListener('load', () => loadAnalytics(settings.analytics), { once: true });
   return settings;
 })();

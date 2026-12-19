@@ -2,7 +2,7 @@
    Product detail page + order flow (no cart: order is sent to WhatsApp)
    URL: /product.html?id=tk-001
    ========================================================================== */
-import { ready, getProducts, renderCards, $, $$, esc, formatPrice, SIZES, stockFor, badgesHTML, waLink, track, toast, openModal, sizeTableHTML, icon, observeReveal } from './core.js';
+import { ready, getProducts, renderCards, $, $$, esc, formatPrice, SIZES, stockFor, badgesHTML, waLink, track, toast, openModal, sizeTableHTML, icon } from './core.js';
 
 const id = document.body.dataset.productId || new URLSearchParams(location.search).get('id');
 const root = $('#pdp');
@@ -187,7 +187,7 @@ function bindInfo() {
     if (e.target.closest('#order-now')) {
       if (!st.size) {
         $('#size-error').hidden = false;
-        $('#size-opt').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        $('#size-opt').scrollIntoView({ block: 'center' });
         $('#sizes .size-btn:not(:disabled)')?.focus();
         return;
       }
@@ -510,7 +510,6 @@ function extras(all) {
   applySEO();
   render();
   extras(all);
-  observeReveal();
   track('view_item', { value: p.price, currency: 'PKR', items: [{ item_id: p.sku, item_name: p.name, price: p.price }] });
 })();
 

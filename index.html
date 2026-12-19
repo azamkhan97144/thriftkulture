@@ -22,15 +22,11 @@
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
-  <!-- Intro plays once per visit: paint the brand cover before first render -->
-  <script>try{if(!sessionStorage.getItem('tk_intro_seen'))document.documentElement.classList.add('tk-intro')}catch(e){}</script>
+  <!-- Start downloading the small data files straight away, alongside the scripts -->
+  <link rel="preload" href="/data/settings.json" as="fetch" crossorigin>
+  <link rel="preload" href="/data/products.json" as="fetch" crossorigin>
   <script type="module" src="/assets/js/core.js"></script>
-  <script src="/assets/js/tk-cursor.js" defer></script>
   <script type="module" src="/assets/js/home.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"THRIFTKULTURE","url":"https://thriftkulture.pk","logo":"https://thriftkulture.pk/assets/img/icon-512.png","image":"https://thriftkulture.pk/assets/img/og-image.jpg","telephone":"+923307167113","priceRange":"Rs. 2,500 – Rs. 15,000","address":{"@type":"PostalAddress","addressCountry":"PK"}}</script>
 </head>
@@ -57,7 +53,7 @@
       </div>
       <div class="hero__art">
         <div class="hero__ring"></div><div class="hero__disc"></div>
-        <img src="/assets/img/logo.webp" alt="THRIFTKULTURE crest: two sneakers on a pedestal beneath a crown" width="800" height="800" fetchpriority="high">
+        <img src="/assets/img/logo-480.webp" alt="THRIFTKULTURE crest: two sneakers on a pedestal beneath a crown" width="480" height="480" fetchpriority="high">
         <div class="hero__tag hero__tag--a">100% authentic<small>Every pair hand-checked</small></div>
         <div class="hero__tag hero__tag--b">Free delivery<small>on orders above <span data-setting="freeDeliveryAbove">Rs. 10,000</span></small></div>
       </div>
@@ -66,21 +62,21 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head reveal"><div><span class="eyebrow">Just landed</span><h2>New arrivals</h2><p>Fresh pairs, fresh picks.</p></div><a class="btn btn-ghost" href="/shop.html?sort=newest">View all</a></div>
+      <div class="section-head"><div><span class="eyebrow">Just landed</span><h2>New arrivals</h2><p>Fresh pairs, fresh picks.</p></div><a class="btn btn-ghost" href="/shop.html?sort=newest">View all</a></div>
       <div class="grid" id="new-arrivals" aria-live="polite"></div>
     </div>
   </section>
 
   <section class="section" style="padding-top:0">
     <div class="wrap">
-      <div class="section-head reveal"><div><span class="eyebrow">Shop by category</span><h2>Find your fit</h2></div></div>
+      <div class="section-head"><div><span class="eyebrow">Shop by category</span><h2>Find your fit</h2></div></div>
       <div class="cats">
-        <a class="cat cat--men reveal" href="/shop.html?cat=Men"><img src="/assets/img/cat-men.webp" alt="" width="600" height="600" loading="lazy"><h3>Men</h3><span>Shop now <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="cat cat--women reveal" href="/shop.html?cat=Women"><img src="/assets/img/cat-women.webp" alt="" width="600" height="600" loading="lazy"><h3>Women</h3><span>Shop now <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="cat cat--unisex reveal" href="/shop.html?cat=Unisex"><img src="/assets/img/cat-unisex.webp" alt="" width="600" height="600" loading="lazy"><h3>Unisex</h3><span>Shop now <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="cat cat--kids reveal" href="/shop.html?cat=Kids"><img src="/assets/img/cat-kids.webp" alt="" width="600" height="600" loading="lazy"><h3>Kids</h3><span>Shop now <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="cat cat--men" href="/shop.html?cat=Men"><img src="/assets/img/cat-men.webp" alt="" width="600" height="600" loading="lazy"><h3>Men</h3><span>Shop now <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="cat cat--women" href="/shop.html?cat=Women"><img src="/assets/img/cat-women.webp" alt="" width="600" height="600" loading="lazy"><h3>Women</h3><span>Shop now <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="cat cat--unisex" href="/shop.html?cat=Unisex"><img src="/assets/img/cat-unisex.webp" alt="" width="600" height="600" loading="lazy"><h3>Unisex</h3><span>Shop now <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="cat cat--kids" href="/shop.html?cat=Kids"><img src="/assets/img/cat-kids.webp" alt="" width="600" height="600" loading="lazy"><h3>Kids</h3><span>Shop now <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </div>
-      <div class="types reveal">
+      <div class="types">
         <a class="chip" href="/shop.html?type=Sneakers">Sneakers</a><a class="chip" href="/shop.html?type=Formal">Formal</a><a class="chip" href="/shop.html?type=Casual">Casual</a><a class="chip" href="/shop.html?type=Sandals">Sandals</a><a class="chip" href="/shop.html?type=Slides">Slides</a>
       </div>
     </div>
@@ -88,40 +84,40 @@
 
   <section class="section" style="padding-top:0">
     <div class="wrap">
-      <div class="section-head reveal"><div><span class="eyebrow">Customer favourites</span><h2>Best sellers</h2><p>The pairs everyone keeps asking about.</p></div><a class="btn btn-ghost" href="/shop.html?sort=bestsellers">View all</a></div>
+      <div class="section-head"><div><span class="eyebrow">Customer favourites</span><h2>Best sellers</h2><p>The pairs everyone keeps asking about.</p></div><a class="btn btn-ghost" href="/shop.html?sort=bestsellers">View all</a></div>
       <div class="grid" id="best-sellers" aria-live="polite"></div>
     </div>
   </section>
 
   <section class="section why">
     <div class="wrap">
-      <div class="section-head reveal"><div><span class="eyebrow">The THRIFTKULTURE promise</span><h2>Why shop with us</h2></div></div>
+      <div class="section-head"><div><span class="eyebrow">The THRIFTKULTURE promise</span><h2>Why shop with us</h2></div></div>
       <div class="why-grid">
-        <div class="why-item reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/></svg></div><h3>Premium quality</h3><p>Every pair is inspected, cleaned and graded honestly before it's listed.</p></div>
-        <div class="why-item reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3>Fast delivery</h3><p>Dispatched quickly and delivered in <span data-setting="deliveryTime">3–5 working days</span> nationwide.</p></div>
-        <div class="why-item reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div><h3>Easy exchange</h3><p>Wrong size? Exchange within <span data-setting="exchangeDays">7</span> days. No stress.</p></div>
-        <div class="why-item reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Authentic products</h3><p>No fakes, ever. What you see in the photos is what you get.</p></div>
+        <div class="why-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/></svg></div><h3>Premium quality</h3><p>Every pair is inspected, cleaned and graded honestly before it's listed.</p></div>
+        <div class="why-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3>Fast delivery</h3><p>Dispatched quickly and delivered in <span data-setting="deliveryTime">3–5 working days</span> nationwide.</p></div>
+        <div class="why-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div><h3>Easy exchange</h3><p>Wrong size? Exchange within <span data-setting="exchangeDays">7</span> days. No stress.</p></div>
+        <div class="why-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Authentic products</h3><p>No fakes, ever. What you see in the photos is what you get.</p></div>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head reveal"><div><span class="eyebrow">Real customers</span><h2>Loved across Pakistan</h2></div></div>
+      <div class="section-head"><div><span class="eyebrow">Real customers</span><h2>Loved across Pakistan</h2></div></div>
       <!-- Replace these sample reviews with real customer reviews -->
       <div class="reviews">
-        <blockquote class="review reveal" style="margin:0"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>Ordered on WhatsApp, got a reply within minutes and the shoes arrived in Lahore in 3 days. Exactly like the photos.</p><footer><span class="avatar" aria-hidden="true">A</span><div>Ali R.<small>Lahore</small></div></footer></blockquote>
-        <blockquote class="review reveal" style="margin:0"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>The size filter made it so easy. I only saw shoes in my size. Packaging was premium too!</p><footer><span class="avatar" aria-hidden="true">S</span><div>Sana K.<small>Karachi</small></div></footer></blockquote>
-        <blockquote class="review reveal" style="margin:0"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>Exchanged a size without any hassle. Honest condition notes on pre-loved pairs. My go-to shoe store now.</p><footer><span class="avatar" aria-hidden="true">H</span><div>Hamza M.<small>Islamabad</small></div></footer></blockquote>
+        <blockquote class="review" style="margin:0"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>Ordered on WhatsApp, got a reply within minutes and the shoes arrived in Lahore in 3 days. Exactly like the photos.</p><footer><span class="avatar" aria-hidden="true">A</span><div>Ali R.<small>Lahore</small></div></footer></blockquote>
+        <blockquote class="review" style="margin:0"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>The size filter made it so easy. I only saw shoes in my size. Packaging was premium too!</p><footer><span class="avatar" aria-hidden="true">S</span><div>Sana K.<small>Karachi</small></div></footer></blockquote>
+        <blockquote class="review" style="margin:0"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>Exchanged a size without any hassle. Honest condition notes on pre-loved pairs. My go-to shoe store now.</p><footer><span class="avatar" aria-hidden="true">H</span><div>Hamza M.<small>Islamabad</small></div></footer></blockquote>
       </div>
     </div>
   </section>
 
   <section class="section" style="padding-top:0">
     <div class="wrap">
-      <div class="section-head reveal"><div><span class="eyebrow">@thriftkulture.pk</span><h2>Follow the kulture</h2><p>New drops, restocks and styling on our socials.</p></div>
+      <div class="section-head"><div><span class="eyebrow">@thriftkulture.pk</span><h2>Follow the kulture</h2><p>New drops, restocks and styling on our socials.</p></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-jade" data-social="tiktok" href="#" target="_blank" rel="noopener">TikTok</a><a class="btn btn-ghost" data-social="instagram" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg> Instagram</a></div></div>
-      <div class="insta reveal" id="insta-grid"></div>
+      <div class="insta" id="insta-grid"></div>
     </div>
   </section>
 </main>

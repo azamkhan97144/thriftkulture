@@ -22,15 +22,11 @@
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
-  <!-- Intro plays once per visit: paint the brand cover before first render -->
-  <script>try{if(!sessionStorage.getItem('tk_intro_seen'))document.documentElement.classList.add('tk-intro')}catch(e){}</script>
+  <!-- Start downloading the small data files straight away, alongside the scripts -->
+  <link rel="preload" href="/data/settings.json" as="fetch" crossorigin>
+  <link rel="preload" href="/data/products.json" as="fetch" crossorigin>
   <script type="module" src="/assets/js/core.js"></script>
-  <script src="/assets/js/tk-cursor.js" defer></script>
   <script type="module" src="/assets/js/shop.js"></script>
 </head>
 <body>

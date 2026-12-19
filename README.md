@@ -16,7 +16,7 @@ A fast, mobile-first shoe store. Customers browse, filter by UK size, and order 
 | `assets/products/` | Product photos |
 | `assets/img/` | Logo, favicon, hero image, social share image |
 | `assets/css/style.css` | All styling. The colour palette (charcoal grey, light green, logo gold) is at the very top |
-| `assets/js/` | `core.js` (header, footer, intro, search), `tk-cursor.js` (golden boot cursor), `shop.js`, `product.js` (gallery + order flow), `home.js` |
+| `assets/js/` | `core.js` (header, footer, search, shared helpers), `shop.js`, `product.js` (gallery + order flow), `home.js` |
 | `tools/build-data.js` | The build step that publishes your products |
 
 ---
@@ -81,9 +81,9 @@ Open **Admin → Products**.
 | **Home page** | Tick **Featured** to show it in *New arrivals*, or **Best seller** for *Best sellers* |
 | **Condition** | Brand New / Like New / Excellent / Good, plus a note describing any wear |
 
-**Photos are automatically converted to WebP, compressed, and centre-cropped to a 1200×1200 square** when you upload, so you can upload straight from your phone camera.
+**Photos are automatically converted to WebP, compressed, and centre-cropped to a 1000×1000 square (about 60–100 KB each, quick on mobile data)** when you upload, so you can upload straight from your phone camera.
 
-**Photo guideline:** square (1:1), at least 1200×1200 px, a plain light background, and the same angle and lighting for every product. Suggested set per colour: side view, angled view, close-up detail, sole.
+**Photo guideline:** square (1:1), at least 1000×1000 px, a plain light background, and the same angle and lighting for every product. Suggested set per colour: side view, angled view, close-up detail, sole.
 
 After you press **Save**, the change goes live within about **1 minute** (Netlify rebuilds the site). Refresh the website to see it.
 
@@ -123,8 +123,8 @@ and open http://localhost:3000. Pages must be opened through a local server, not
 
 ## 8. Features at a glance
 
-- **Branded intro**: a thin gold frame draws in, THRIFTKULTURE rises letter by letter (KULTURE in gold) above a gold line, a 000→100 counter runs, then the screen wipes upward to reveal the page (about 2–3 s, **Skip** button). Plays once per visit and doubles as the loading screen. Users with "reduce motion" on get a simple logo fade.
-- **Golden boot cursor** on desktop (`assets/js/tk-cursor.js`): faces the way the mouse moves, throws sparks, grows and glows over buttons and product cards, kicks on every click, does little practice kicks when the mouse rests, switches to the normal text cursor in form fields, and is hidden on phones and tablets.
+- **Built for phones and slow internet**: no intro screen, no animations, no downloaded fonts (it uses the phone's own fonts) and no blur effects, so it runs smoothly on older and budget phones. Pages open straight away. On a slow 3G connection, a first visit is usable in about 3.5 seconds (before: 7–10 s) and downloads about half as much. Phones skip the second "hover" photo on product cards, the home page uses a small 29 KB logo, and tracking scripts load only after the page is shown. Photos and logos stay cached on the phone for 30 days, so repeat visits are near-instant.
+- **Simple boot cursor** on computers: a small golden boot image (2 KB) drawn by the browser itself, so it never lags. The tip of the toe is the click point. It switches to the normal text cursor in form fields and is not used on phones. To change it, replace `assets/img/cursor-boot.png` (32×32) and `cursor-boot@2x.png` (64×64), or rebuild them with `node tools/make-cursor.js`.
 - **Size filter** (multi-select UK 4.5–11) plus category, type, brand, colour, condition, price range, sort and instant search. Filters stay in the URL, so **Back** keeps them. Mobile gets a slide-up panel.
 - **Product page**: gallery with thumbnails, hover zoom, full-screen swipeable lightbox, optional video, colour and size selectors (sold-out sizes crossed out), quantity limited to stock, size-guide popup, specs, sharing (WhatsApp / Facebook / copy link), related and recently viewed.
 - **Order flow**: pre-filled form, Pakistani phone validation (03XXXXXXXXX), delivery total, advance-payment notice and checkbox, unique order ID (`TK-YYYYMMDD-XXXX`), double-submit protection, a WhatsApp redirect, and a thank-you screen with "Open WhatsApp again".

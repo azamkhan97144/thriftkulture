@@ -32,9 +32,9 @@ media_libraries:
       transformations:
         raster_image:
           format: webp
-          quality: 82
-          width: 1200
-          height: 1200
+          quality: 76               # light enough for slow mobile data, still sharp
+          width: 1000
+          height: 1000
           fit: aspect-crop          # centre-crops to a square, never upscales
 
 slug:

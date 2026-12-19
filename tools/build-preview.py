@@ -37,4 +37,8 @@ for dirpath, _, files in os.walk(os.path.join(OUT, 'assets/js')):
         t = t.replace("const active = href.replace(/\\.html$/, '') === here;",
                       "const file = location.pathname.split('/').pop() || 'index.html';\n          const active = href === file;")
         open(fp, 'w').write(t)
+# Stylesheet lives in assets/css/, so /assets/img/x becomes ../img/x
+css = os.path.join(OUT, 'assets/css/style.css')
+t = open(css).read().replace('url(/assets/', 'url(../')
+open(css, 'w').write(t)
 print('preview built:', len(os.listdir(OUT)), 'entries')

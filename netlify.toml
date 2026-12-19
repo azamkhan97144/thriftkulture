@@ -6,11 +6,24 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# Long cache for images/CSS/JS; always-fresh data and HTML
+# Phones keep photos and logos for 30 days and styles/scripts for 1 day,
+# so repeat visits on slow mobile data are near-instant. Data and HTML are always fresh.
 [[headers]]
-  for = "/assets/*"
+  for = "/assets/img/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=2592000"
+[[headers]]
+  for = "/assets/products/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
 [[headers]]
   for = "/data/*"
   [headers.values]
