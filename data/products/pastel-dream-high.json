@@ -1,50 +1,49 @@
 {
-  "name": "Pastel Dream High",
-  "brand": "StreetForm",
-  "sku": "TK-SNK-011",
-  "category": "Women",
-  "type": "Sneakers",
-  "price": 10500,
-  "oldPrice": null,
+  "name": "Addidas predator",
+  "brand": "addidas",
+  "sku": "011",
+  "category": "Unisex",
+  "type": "Football Boots",
+  "price": 4999,
+  "oldPrice": 6500,
   "condition": "Like New",
-  "conditionNote": "Lightly worn. Clean upper, minimal sole wear.",
-  "dateAdded": "2026-12-17",
-  "featured": true,
-  "bestSeller": false,
-  "soldOut": false,
-  "hidden": false,
-  "salesCount": 9,
-  "badges": [
-    "New"
-  ],
+  "conditionNote": "Lightly worn,Clean upper, minimal sole wear.\nstuds,100% original \nwe sell used not chinese product.",
+  "dateAdded": "2026-08-17",
   "stock": {
-    "uk4_5": 1,
-    "uk5": 2,
-    "uk5_5": 2,
+    "uk4_5": 6,
+    "uk5": 6,
+    "uk5_5": 8,
     "uk6": 2,
-    "uk6_5": 1,
+    "uk6_5": 0,
     "uk7": 1,
     "uk7_5": 1,
-    "uk8": 0,
-    "uk8_5": 0,
-    "uk9": 0,
+    "uk8": 7,
+    "uk8_5": 8,
+    "uk9": 9,
     "uk9_5": 0,
-    "uk10": 0,
-    "uk10_5": 0,
-    "uk11": 0
+    "uk10": 8,
+    "uk10_5": 8,
+    "uk11": 9
   },
   "colours": [
     {
-      "name": "Lilac",
-      "hex": "#B9A3E3",
+      "name": "b",
+      "hex": "#00A86B",
       "photos": [
-        "/assets/products/tk-011-lilac-1.webp",
-        "/assets/products/tk-011-lilac-2.webp",
-        "/assets/products/tk-011-lilac-3.webp"
-      ]
+        "/assets/products/tk-001-black-2.webp"
+      ],
+      "stock": null
     }
   ],
-  "description": "Soft lilac high-tops with a cream midsole. Pastel without being plain.",
+  "badges": [
+    "Few Left"
+  ],
+  "featured": true,
+  "bestSeller": true,
+  "salesCount": 16,
+  "soldOut": false,
+  "hidden": false,
+  "description": "100% authentic not copy or chinese",
   "specs": {
     "upper": "Premium leather",
     "lining": "Breathable textile",
