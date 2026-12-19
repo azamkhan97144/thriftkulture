@@ -1,0 +1,57 @@
+{
+  "name": "predator",
+  "brand": "adidas",
+  "sku": "011",
+  "category": "Unisex",
+  "type": "Football Boots",
+  "price": 4999,
+  "oldPrice": 6500,
+  "condition": "Like New",
+  "conditionNote": "10/10 \nits used not chinese",
+  "dateAdded": "2026-07-23",
+  "stock": {
+    "uk4_5": 11,
+    "uk5": 14,
+    "uk5_5": 7,
+    "uk6": 9,
+    "uk6_5": 0,
+    "uk7": 8,
+    "uk7_5": 1,
+    "uk8": 0,
+    "uk8_5": 0,
+    "uk9": 0,
+    "uk9_5": 0,
+    "uk10": 0,
+    "uk10_5": 0,
+    "uk11": 0
+  },
+  "colours": [
+    {
+      "name": "a",
+      "hex": "#00A86B",
+      "photos": [
+        "/assets/products/tk-001-black-1.webp"
+      ],
+      "stock": null
+    }
+  ],
+  "badges": [],
+  "featured": false,
+  "bestSeller": false,
+  "salesCount": 0,
+  "soldOut": false,
+  "hidden": false,
+  "description": "good",
+  "specs": {
+    "upper": "",
+    "lining": "",
+    "sole": "",
+    "closure": "",
+    "heelHeight": "",
+    "weight": "",
+    "fit": "",
+    "care": "",
+    "origin": ""
+  },
+  "video": ""
+}
