@@ -80,7 +80,7 @@ collections:
       - name: type
         label: Type
         widget: select
-        options: [Sneakers, Formal, Casual, Sandals, Slides, Boots, Loafers]
+        options: [Football Boots, Sneakers, Formal, Casual, Sandals, Slides, Boots, Loafers]
       - { name: price, label: Price (Rs.), widget: number, value_type: int, min: 0 }
       - { name: oldPrice, label: Old price (Rs.), widget: number, value_type: int, min: 0, required: false, hint: 'Fill only if on sale: shown struck through with a "Sale -X%" badge' }
       - name: condition
