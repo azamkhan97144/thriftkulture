@@ -18,6 +18,7 @@ A fast, mobile-first shoe store. Customers browse, filter by UK size, and order 
 | `assets/css/style.css` | All styling. The colour palette (charcoal grey, light green, logo gold) is at the very top |
 | `assets/js/` | `core.js` (header, footer, search, shared helpers), `shop.js`, `product.js` (gallery + order flow), `home.js` |
 | `tools/build-data.js` | The build step that publishes your products |
+| `api/whatsapp.mjs`, `api/_lib/bot.mjs` | The WhatsApp AI assistant (see section 10). Does nothing until you add its keys |
 
 ---
 
@@ -137,3 +138,73 @@ and open http://localhost:3000. Pages must be opened through a local server, not
 - [ ] Email, Instagram and Facebook links (TikTok is already set to @thriftkulture.pk)
 - [ ] Your brand story (`about.html`).
 - [ ] Policy wording in `delivery.html`, `returns.html`, `privacy.html`
+
+---
+
+## 10. WhatsApp AI assistant
+
+An AI assistant (Claude, made by Anthropic) that answers customers on WhatsApp by itself, in English, Roman Urdu or Urdu. It:
+
+- reads your live products, sizes, prices and settings from the website, so admin changes reach it within a minute;
+- recommends pairs that are in stock, with links, and explains pre-loved condition, free delivery, advance payment and exchanges;
+- takes orders (pair, size, name, phone, city, address), gives an order ID (`TK-YYYYMMDD-XXXX`) and sends the order to your own WhatsApp;
+- **hands the chat to you** for payment screenshots, complaints, exchanges, unboxing videos, or anything it is unsure about. It never confirms a payment itself.
+
+It uses the official **WhatsApp Business Platform** from Meta, so your number is not at risk of a ban. Code: `api/whatsapp.mjs` (receives messages) and `api/_lib/bot.mjs` (the assistant's rules, written in plain English in `systemPrompt()`).
+
+### What it costs
+
+- **WhatsApp:** replies to customers who message you first are currently free. Messages you start yourself (promotions) are charged by Meta.
+- **AI:** roughly Rs. 5–10 per reply (an estimate; it depends on chat length and product count). You top up credit at console.anthropic.com and can set a monthly limit there.
+- **Vercel and Upstash (chat memory):** free plans are enough.
+
+### Set it up (about 1 hour, a computer is easier)
+
+**1. A phone number for the bot.** Use a new SIM. A number used by the bot normally can't also be used in the regular WhatsApp app at the same time. Keep 0330 7167113 for yourself.
+
+**2. Meta (WhatsApp Business Platform)**
+1. Go to **developers.facebook.com** → **My Apps** → **Create App** → choose **Business**, and connect it to your Meta Business account (create one at business.facebook.com if asked).
+2. Add the **WhatsApp** product. Under **WhatsApp → API Setup**, add the bot's phone number and verify it by SMS.
+3. Copy the **Phone number ID** (a long number, not the phone number itself).
+4. Make a permanent token: **business.facebook.com → Settings → Users → System users → Add** (Admin), then **Add assets** → your app (full control) → **Generate new token** with the permissions `whatsapp_business_messaging` and `whatsapp_business_management`. Copy it.
+5. **App settings → Basic → App secret → Show.** Copy it.
+
+**3. Claude API key.** At **console.anthropic.com**: sign up, add some credit under **Billing**, then **API keys → Create key**. Copy it.
+
+**4. Chat memory.** In Vercel: your project → **Storage → Create → Upstash for Redis** (free) → connect it to the project. This adds the memory keys automatically. Without it the bot still works but forgets chats now and then.
+
+**5. Vercel settings.** Your project → **Settings → Environment Variables**, add each one (all environments), then **Deployments → ⋯ → Redeploy**:
+
+| Name | Value |
+|---|---|
+| `ANTHROPIC_API_KEY` | the Claude key from step 3 |
+| `WHATSAPP_TOKEN` | the permanent token from step 2.4 |
+| `WHATSAPP_PHONE_NUMBER_ID` | the Phone number ID from step 2.3 |
+| `WHATSAPP_APP_SECRET` | the App secret from step 2.5 |
+| `WHATSAPP_VERIFY_TOKEN` | any password you make up, e.g. `tk-bot-2026` |
+| `OWNER_WHATSAPP` | your own number for alerts and commands, e.g. `923307167113` |
+| `PAYMENT_DETAILS` | optional: what the bot sends after an order, e.g. `JazzCash 0330 7167113 (Name) or Meezan Bank IBAN PK..`. Leave it out and the bot says a team member will send payment details |
+| `SITE_URL` | optional: your site address, e.g. `https://thriftkulture.pk` once you have a domain |
+
+**6. Connect the webhook.** In Meta: **WhatsApp → Configuration → Webhook → Edit**:
+- Callback URL: `https://thriftkulture.vercel.app/api/whatsapp`
+- Verify token: the same password as `WHATSAPP_VERIFY_TOKEN`
+- Tap **Verify and save**, then under **Webhook fields** subscribe to **messages**.
+
+**7. Test.** From your own phone, send "Salam, football boots hain?" to the bot's number. It should answer within a few seconds.
+
+### Talking to customers yourself
+
+Alerts (new orders, hand-overs, and messages from customers you are handling) arrive on your own WhatsApp (`OWNER_WHATSAPP`), from the bot's number. Reply by sending commands **to the bot's number**:
+
+- `#923001234567 Payment mil gayi, kal dispatch ho jayega` → sends that message to the customer. The bot then stays quiet with that customer for 12 hours.
+- `#923001234567 bot` → the bot answers that customer again.
+- Any other message → shows these commands.
+
+WhatsApp only lets a business message someone who wrote to it in the last 24 hours. So send any message (e.g. "hi") to the bot's number once a day to keep your alerts coming.
+
+### Limits
+
+- It can't see photos or hear voice notes. It asks customers to type, and hands photos that look like payment proof to you.
+- It only knows what is on the website and in its rules. To change how it talks or what it says about policies, edit `systemPrompt()` in `api/_lib/bot.mjs` (or ask your developer).
+- Always check payments in your own bank or JazzCash app before dispatching.
