@@ -7,7 +7,7 @@ newEl.innerHTML = skeletonCards(4);
 bestEl.innerHTML = skeletonCards(4);
 
 // Quick size picker → shop filtered by size
-sizeEl.innerHTML = SIZES.map(s => `<a class="size-btn" href="/shop.html?size=${s}" style="display:grid;place-items:center">${s}</a>`).join('');
+sizeEl.innerHTML = SIZES.map(s => `<a href="/shop.html?size=${s}" aria-label="Shop UK size ${s}">${s}</a>`).join('');
 
 (async () => {
   const settings = await ready;

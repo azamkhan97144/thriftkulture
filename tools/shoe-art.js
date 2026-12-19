@@ -94,10 +94,10 @@ const SHAPES = {
   }
 };
 
-const BACKGROUNDS = [
-  ['#ffffff', '#f3ede2'],
-  ['#f6fbf8', '#e3f1ea'],
-  ['#fffaf3', '#fbe8d6']
+const BACKGROUNDS = [  // soft studio greys (match the site theme)
+  ['#ffffff', '#e9ebe7'],
+  ['#f7f9f7', '#e1e7e1'],
+  ['#fbfbfa', '#e6e7e3']
 ];
 
 /** Returns an SVG string. view 1 = side, 2 = angled, 3 = close-up detail. */

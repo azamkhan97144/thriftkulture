@@ -210,7 +210,7 @@ function update() {
   $('#apply-count').textContent = list.length;
   if (!list.length) {
     grid.innerHTML = `<div class="empty" style="grid-column:1/-1">
-      <img class="empty__art" src="/assets/img/intro-shoe.svg" alt="" width="120" height="120">
+      <img class="empty__art" src="/assets/img/logo-mark.webp" alt="" width="120" height="120" style="border-radius:50%">
       <h3>No shoes match ${state.size.size ? `UK ${esc([...state.size].join(', '))}` : 'these filters'} right now</h3>
       <p>New pairs drop every week. Try another size, remove a filter, or ask us on WhatsApp and we'll find it for you.</p>
       <p><button type="button" class="btn btn-jade" data-clear>Clear filters</button> <a class="btn btn-ghost" href="/shop.html">View all products</a></p>

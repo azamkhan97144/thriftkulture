@@ -282,7 +282,7 @@ function buildHeader(s) {
   <header class="site-header">
     <div class="wrap nav-bar">
       <a class="logo" href="/" aria-label="${esc(s.brandName)} home">
-        <img src="/assets/img/logo-mark.svg" alt="" width="40" height="40">
+        <img src="/assets/img/logo-mark-sm.webp" alt="" width="52" height="52">
         <span class="logo__text">THRIFT<b>KULTURE</b></span>
       </a>
       <nav class="nav" id="site-nav" aria-label="Main">
@@ -340,7 +340,7 @@ function buildFooter(s) {
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div class="footer-brand">
-        <a class="logo" href="/" aria-label="${esc(s.brandName)} home"><img src="/assets/img/logo-mark.svg" alt="" width="40" height="40"><span class="logo__text">THRIFT<b>KULTURE</b></span></a>
+        <a class="logo" href="/" aria-label="${esc(s.brandName)} home"><img src="/assets/img/logo-mark-sm.webp" alt="" width="52" height="52"><span class="logo__text">THRIFT<b>KULTURE</b></span></a>
         <p><b>${esc(s.tagline)}</b> Premium footwear, hand-checked and delivered across Pakistan.</p>
         <div class="socials">${socials}</div>
       </div>
@@ -449,7 +449,7 @@ function buildSearch() {
 }
 
 /* ==========================================================================
-   INTRO ANIMATION: shoebox opens, shoe rises, curtain reveal.
+   INTRO ANIMATION: logo rises out of the dark, gold light sweep, curtain reveal.
    Plays once per browser session (sessionStorage). Doubles as loader:
    it leaves when the page has loaded, never before 1.9s or after 3s.
    ========================================================================== */
@@ -465,13 +465,8 @@ function runIntro() {
     <div class="intro__panel intro__panel--top"></div>
     <div class="intro__panel intro__panel--bottom"></div>
     <div class="intro__stage">
-      <img class="intro__mark" src="/assets/img/logo-mark.svg" alt="">
-      <div class="intro__box" aria-hidden="true">
-        <img class="intro__shoe" src="/assets/img/intro-shoe.svg" alt="">
-        <div class="intro__lid"><img src="/assets/img/logo-mark.svg" alt=""></div>
-        <div class="intro__base"><span>THRIFTKULTURE</span></div>
-      </div>
-      <div class="intro__word">THRIFT<b>KULTURE</b></div>
+      <div class="intro__logo"><img src="/assets/img/logo.webp" alt="THRIFTKULTURE" width="800" height="800" fetchpriority="high"></div>
+      <div class="intro__tag">Your trust, our foundation</div>
     </div>
     <div class="intro__bar" aria-hidden="true"></div>
     <button class="intro__skip" type="button">Skip intro</button>`;
@@ -498,7 +493,7 @@ function runIntro() {
    ========================================================================== */
 function initCursor() {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches || reduceMotion) return;
-  const dot = document.createElement('div'); dot.className = 'tk-cursor'; dot.textContent = 'TK'; dot.setAttribute('aria-hidden', 'true');
+  const dot = document.createElement('div'); dot.className = 'tk-cursor'; dot.setAttribute('aria-hidden', 'true'); // shows your round logo (see CSS)
   const ring = document.createElement('div'); ring.className = 'tk-cursor-ring'; ring.setAttribute('aria-hidden', 'true');
   document.body.append(ring, dot);
   document.body.classList.add('has-cursor', 'cursor-hidden');

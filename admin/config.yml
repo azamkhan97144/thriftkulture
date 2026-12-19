@@ -18,7 +18,7 @@ backend:
 
 app_title: THRIFTKULTURE Admin
 site_url: https://thriftkulture.pk
-logo_url: /assets/img/logo-mark.svg
+logo_url: /assets/img/logo-mark.webp
 
 # Uploaded photos go here and are automatically converted to WebP,
 # resized/cropped to max 1200×1200 square, and compressed.

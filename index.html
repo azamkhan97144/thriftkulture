@@ -6,7 +6,7 @@
   <title>THRIFTKULTURE | Premium Sneakers &amp; Footwear in Pakistan</title>
   <meta name="description" content="Shop premium sneakers, formal shoes, slides and sandals at THRIFTKULTURE. Filter by UK size, order on WhatsApp and get nationwide delivery across Pakistan.">
   <link rel="canonical" href="https://thriftkulture.pk/">
-  <meta name="theme-color" content="#0B6E4F">
+  <meta name="theme-color" content="#2A2E2C">
   <!-- Open Graph / social previews (WhatsApp, Instagram, Facebook) -->
   <meta property="og:site_name" content="THRIFTKULTURE">
   <meta property="og:type" content="website">
@@ -19,14 +19,13 @@
   <meta property="og:locale" content="en_PK">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Icons -->
-  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
   <!-- Intro plays once per visit: paint the brand cover before first render -->
   <script>try{if(!sessionStorage.getItem('tk_intro_seen'))document.documentElement.classList.add('tk-intro')}catch(e){}</script>
@@ -46,17 +45,20 @@
           <a class="btn btn-lg" href="/shop.html">Shop Now <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn-light btn-lg" href="/size-guide.html">Find my size</a>
         </div>
-        <div class="hero__stats">
-          <div><b>100%</b><span>Authentic pairs</span></div>
-          <div><b>UK 4.5–11</b><span>Size range</span></div>
-          <div><b>Nationwide</b><span>Delivery</span></div>
+        <div class="hero-sizes" role="group" aria-labelledby="hs-title">
+          <div class="hero-sizes__head">
+            <h2 id="hs-title">What's your size?</h2>
+            <a href="/size-guide.html">Size guide →</a>
+          </div>
+          <div class="hero-sizes__grid" id="home-sizes"></div>
+          <p>Tap your UK size to see only the pairs that fit.</p>
         </div>
       </div>
       <div class="hero__art">
         <div class="hero__ring"></div><div class="hero__disc"></div>
-        <img src="/assets/img/hero-shoe.webp" alt="THRIFTKULTURE Jade Runner sneaker" width="900" height="900" fetchpriority="high">
-        <div class="hero__tag hero__tag--a">Jade Runner Low<small>Brand New · Rs. 8,500</small></div>
-        <div class="hero__tag hero__tag--b">⚡ Free delivery<small>on orders above <span data-setting="freeDeliveryAbove">Rs. 10,000</span></small></div>
+        <img src="/assets/img/logo.webp" alt="THRIFTKULTURE crest: two sneakers on a pedestal beneath a crown" width="800" height="800" fetchpriority="high">
+        <div class="hero__tag hero__tag--a">100% authentic<small>Every pair hand-checked</small></div>
+        <div class="hero__tag hero__tag--b">Free delivery<small>on orders above <span data-setting="freeDeliveryAbove">Rs. 10,000</span></small></div>
       </div>
     </div>
   </section>
@@ -87,15 +89,6 @@
     <div class="wrap">
       <div class="section-head reveal"><div><span class="eyebrow">Customer favourites</span><h2>Best sellers</h2><p>The pairs everyone keeps asking about.</p></div><a class="btn btn-ghost" href="/shop.html?sort=bestsellers">View all</a></div>
       <div class="grid" id="best-sellers" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="size-band reveal">
-        <div><span class="eyebrow" style="color:var(--mango)">Shop by size</span><h2>What's your size?</h2><p style="margin:0;opacity:.92">Pick your UK size and see only the pairs that fit.</p></div>
-        <div class="size-grid" id="home-sizes"></div>
-      </div>
     </div>
   </section>
 

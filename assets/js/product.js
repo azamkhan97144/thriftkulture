@@ -503,7 +503,7 @@ function extras(all) {
   if (!p) {
     document.title = 'Product not found | THRIFTKULTURE';
     $('#crumbs').innerHTML = '<ol><li><a href="/">Home</a></li><li><a href="/shop.html">Shop</a></li></ol>';
-    root.innerHTML = `<div class="empty" style="grid-column:1/-1"><img class="empty__art" src="/assets/img/intro-shoe.svg" alt="" width="120" height="120"><h1 style="font-size:1.8rem">This pair has walked away</h1><p>The product you're looking for isn't available any more.</p><a class="btn" href="/shop.html">Back to Shop</a></div>`;
+    root.innerHTML = `<div class="empty" style="grid-column:1/-1"><img class="empty__art" src="/assets/img/logo-mark.webp" alt="" width="120" height="120" style="border-radius:50%"><h1 style="font-size:1.8rem">This pair has walked away</h1><p>The product you're looking for isn't available any more.</p><a class="btn" href="/shop.html">Back to Shop</a></div>`;
     $('#related-wrap').hidden = true;
     return;
   }

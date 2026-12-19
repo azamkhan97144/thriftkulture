@@ -3,8 +3,8 @@
   "short_name": "THRIFTKULTURE",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFF8EE",
-  "theme_color": "#0B6E4F",
+  "background_color": "#F3F4F1",
+  "theme_color": "#2A2E2C",
   "icons": [
     { "src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
     { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" }

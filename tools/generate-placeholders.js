@@ -1,4 +1,5 @@
-// Generates the sample product photos (WebP), hero image, share image and icons.
+// Generates the sample product photos (WebP), category tiles and the share image.
+// Logo files (logo.webp, logo-mark*.webp, favicon/icons) come from your own logo.
 // Run from the project root:  node tools/generate-placeholders.js
 // You do NOT need this once you upload real product photos.
 const fs = require('fs');
@@ -65,31 +66,21 @@ const ART = {
   }
   console.log('product photos:', count);
 
-  // 2) Hero shoe (transparent) + intro shoe
-  const hero = shoeSVG('sneaker', ART['tk-001'].jade, 1, 900, true);
-  fs.writeFileSync(path.join(IMG, 'hero-shoe.webp'), await render(hero, 900, 900, 'image/webp', 0.85));
-  fs.writeFileSync(path.join(IMG, 'intro-shoe.svg'), shoeSVG('sneaker', { upper: '#00A86B', accent: '#FFFFFF', sole: '#FFFFFF', lace: '#FFFFFF', lining: '#FFB347' }, 1, 400, true).replace(/\s+/g, ' '));
-
   // 3) Category tiles
   const cats = { men: ['sneaker', ART['tk-007'].black], women: ['hightop', ART['tk-011'].lilac], unisex: ['hightop', ART['tk-002'].coral], kids: ['kids', ART['tk-008'].sky] };
   for (const [k, [shape, pal]] of Object.entries(cats)) {
     fs.writeFileSync(path.join(IMG, `cat-${k}.webp`), await render(shoeSVG(shape, pal, 1, 600, true), 600, 600, 'image/webp'));
   }
 
-  // 4) Icons
-  const mark = fs.readFileSync(path.join(IMG, 'logo-mark.svg'), 'utf8');
-  fs.writeFileSync(path.join(IMG, 'apple-touch-icon.png'), await render(mark, 180, 180, 'image/png'));
-  fs.writeFileSync(path.join(IMG, 'favicon-32.png'), await render(mark, 32, 32, 'image/png'));
-  fs.writeFileSync(path.join(IMG, 'icon-512.png'), await render(mark, 512, 512, 'image/png'));
-
-  // 5) Open Graph share image 1200x630 (rendered as a real page so fonts load)
+  // 4) Open Graph share image 1200x630 built from the logo (assets/img/logo.webp)
+  const logo = 'data:image/webp;base64,' + fs.readFileSync(path.join(IMG, 'logo.webp')).toString('base64');
   const og = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await og.setContent(`<html><head><style>
-    body{margin:0;width:1200px;height:630px;background:linear-gradient(120deg,#0B6E4F 0%,#00A86B 45%,#FF7F50 85%,#FFB347 100%);font-family:'Arial Black',Arial,sans-serif;color:#FFF8EE;display:flex;align-items:center;overflow:hidden}
-    .t{padding-left:80px;width:560px}.m{width:120px;height:120px}h1{font-size:64px;margin:24px 0 8px;letter-spacing:1px}p{font:600 30px Arial,sans-serif;margin:0;opacity:.95}
-    .s{position:absolute;right:-40px;top:30px;width:640px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.25))}</style></head>
-    <body><div class="t"><div class="m">${mark}</div><h1>THRIFTKULTURE</h1><p>Premium footwear · Order on WhatsApp</p></div>
-    <img class="s" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(hero)}"></body></html>`);
+    body{margin:0;width:1200px;height:630px;background:radial-gradient(ellipse at 30% 50%,#3A403C 0%,#1B1E1C 60%,#111312 100%);display:flex;align-items:center;gap:56px;padding:0 80px;box-sizing:border-box;font-family:Georgia,serif;color:#F3F4F1;overflow:hidden}
+    img{flex:none;width:470px;height:470px;border-radius:50%;box-shadow:0 0 0 2px rgba(194,161,94,.5),0 30px 80px rgba(0,0,0,.6)}
+    h1{font-size:58px;letter-spacing:4px;margin:0 0 18px;color:#E2C887}p{font:600 28px Arial,sans-serif;margin:0 0 12px;color:#CFE3CF}small{font:500 22px Arial,sans-serif;color:#B9BFBA}
+    </style></head><body><img src="${logo}"><div><h1>THRIFTKULTURE</h1><p>Your trust, our foundation.</p><small>Premium footwear · Order on WhatsApp<br>Delivery all over Pakistan</small></div></body></html>`);
+  await og.waitForTimeout(300);
   await og.screenshot({ path: path.join(IMG, 'og-image.jpg'), type: 'jpeg', quality: 85 });
 
   await browser.close();
