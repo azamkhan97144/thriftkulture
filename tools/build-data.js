@@ -20,6 +20,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const price = n => 'Rs. ' + Number(n || 0).toLocaleString('en-US');
 
 // 1) Merge products --------------------------------------------------------
+fs.mkdirSync(DIR, { recursive: true }); // folder disappears from GitHub when every product is deleted
 const files = fs.readdirSync(DIR).filter(f => f.endsWith('.json')).sort();
 const products = [];
 const problems = [];
